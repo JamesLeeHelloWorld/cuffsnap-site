@@ -81,7 +81,6 @@ a:hover {
 [data-active-lang="pt-BR"] [data-lang]:not([data-lang="pt-BR"]) {
   display: none !important;
 }
-[data-active-lang]:not([data-active-lang="zh"]):not([data-active-lang="en"]) [data-original-home] { display: none !important; }
 
 /* 顶部导航栏 */
 .site-header {
