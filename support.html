@@ -5,54 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>技术支持与常见问题 — 血压随手拍 (CuffSnap)</title>
   <meta name="description" content="血压随手拍 (CuffSnap) 帮助中心：拍屏识别技巧、单位切换、Apple 健康同步、加密备份恢复与联系我们。">
+  <link rel="alternate" hreflang="zh-Hans" href="?lang=zh">
+  <link rel="alternate" hreflang="zh-Hant" href="?lang=zh-Hant">
+  <link rel="alternate" hreflang="en" href="?lang=en">
+  <link rel="alternate" hreflang="es" href="?lang=es">
+  <link rel="alternate" hreflang="ja" href="?lang=ja">
+  <link rel="alternate" hreflang="de" href="?lang=de">
+  <link rel="alternate" hreflang="fr" href="?lang=fr">
+  <link rel="alternate" hreflang="ko" href="?lang=ko">
+  <link rel="alternate" hreflang="pt-BR" href="?lang=pt-BR">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    (function () {
-      function resolveLang() {
-        try {
-          var q = new URLSearchParams(window.location.search).get("lang");
-          if (q === "en" || q === "zh") return q;
-          var saved = window.localStorage.getItem("cuffsnap_lang");
-          if (saved === "en" || saved === "zh") return saved;
-        } catch (e) {}
-        return (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
-      }
-      window.setSiteLang = function (lang, persist) {
-        if (lang !== "zh" && lang !== "en") lang = "zh";
-        document.documentElement.setAttribute("data-active-lang", lang);
-        document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hans" : "en");
-        if (persist !== false) {
-          try { window.localStorage.setItem("cuffsnap_lang", lang); } catch (e) {}
-        }
-        var btns = document.querySelectorAll(".lang-btn");
-        for (var i = 0; i < btns.length; i++) {
-          var active = btns[i].getAttribute("data-set-lang") === lang;
-          btns[i].classList.toggle("active", active);
-          btns[i].setAttribute("aria-pressed", active ? "true" : "false");
-        }
-      };
-      document.addEventListener("DOMContentLoaded", function () {
-        window.setSiteLang(resolveLang(), false);
-      });
-    })();
-  </script>
+  <script src="language.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
         <span class="brand-mark">BP</span>
-        <span data-lang="zh">血压随手拍</span>
-        <span data-lang="en">CuffSnap</span>
+        <span data-lang="zh">血压随手拍</span><span data-lang="zh-Hant">血壓隨手拍</span><span data-lang="en">CuffSnap</span><span data-lang="es">CuffSnap</span><span data-lang="ja">CuffSnap</span><span data-lang="de">CuffSnap</span><span data-lang="fr">CuffSnap</span><span data-lang="ko">CuffSnap</span><span data-lang="pt-BR">CuffSnap</span>
       </a>
       <nav class="nav-links">
-        <a href="index.html"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
-        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
-        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="en">Terms</span></a>
-        <a href="support.html" class="active"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <a href="index.html"><span data-lang="zh">首页</span><span data-lang="zh-Hant">首頁</span><span data-lang="en">Home</span><span data-lang="es">Inicio</span><span data-lang="ja">ホーム</span><span data-lang="de">Startseite</span><span data-lang="fr">Accueil</span><span data-lang="ko">홈</span><span data-lang="pt-BR">Início</span></a>
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="zh-Hant">隱私權政策</span><span data-lang="en">Privacy Policy</span><span data-lang="es">Política de privacidad</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="de">Datenschutzerklärung</span><span data-lang="fr">Politique de confidentialité</span><span data-lang="ko">개인정보 처리방침</span><span data-lang="pt-BR">Política de Privacidade</span></a>
+        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="zh-Hant">使用條款</span><span data-lang="en">Terms</span><span data-lang="es">Condiciones</span><span data-lang="ja">利用規約</span><span data-lang="de">Bedingungen</span><span data-lang="fr">Conditions</span><span data-lang="ko">이용 약관</span><span data-lang="pt-BR">Termos</span></a>
+        <a href="support.html" class="active"><span data-lang="zh">技术支持</span><span data-lang="zh-Hant">技術支援</span><span data-lang="en">Support</span><span data-lang="es">Soporte</span><span data-lang="ja">サポート</span><span data-lang="de">Support</span><span data-lang="fr">Assistance</span><span data-lang="ko">지원</span><span data-lang="pt-BR">Suporte</span></a>
         <div class="lang-switcher" role="group" aria-label="Language">
-          <button type="button" class="lang-btn active" data-set-lang="zh" onclick="setSiteLang('zh')">简体中文</button>
-          <button type="button" class="lang-btn" data-set-lang="en" onclick="setSiteLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" onclick="setSiteLang('zh')">简体中文</button>
+          <button type="button" class="lang-btn" data-set-lang="zh-Hant" onclick="setSiteLang('zh-Hant')">繁體中文</button>
+          <button type="button" class="lang-btn" data-set-lang="en" onclick="setSiteLang('en')">English</button>
+          <button type="button" class="lang-btn" data-set-lang="es" onclick="setSiteLang('es')">Español</button>
+          <button type="button" class="lang-btn" data-set-lang="ja" onclick="setSiteLang('ja')">日本語</button>
+          <button type="button" class="lang-btn" data-set-lang="de" onclick="setSiteLang('de')">Deutsch</button>
+          <button type="button" class="lang-btn" data-set-lang="fr" onclick="setSiteLang('fr')">Français</button>
+          <button type="button" class="lang-btn" data-set-lang="ko" onclick="setSiteLang('ko')">한국어</button>
+          <button type="button" class="lang-btn" data-set-lang="pt-BR" onclick="setSiteLang('pt-BR')">Português (Brasil)</button>
         </div>
       </nav>
     </div>
@@ -98,20 +84,110 @@
         <h3>3. How do I transfer data or restore Pro?</h3>
         <p>Export a password-encrypted backup (<code>.cuffsnapbackup</code>) from Settings and import it on your new device. To restore CuffSnap Pro, sign in with the same Apple Account and tap <strong>Restore Purchases</strong>.</p>
       </div>
+      <div data-lang="zh-Hant">
+        <h1>技術支援</h1>
+        <div class="doc-meta">生效日期：2026 年 12 月 16 日 · CuffSnap v1.0</div>
+        <div class="callout">如有疑問、建議或問題，請來信並附上裝置型號與 iOS 版本，勿附上個人健康資料。 <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></div>
+        <h3>1. 如何提升拍照辨識準確度？</h3>
+        <p>讓儀器螢幕填滿取景框，手機與螢幕保持平行，避免反光。儲存前請核對數值、小數點及單位（mmol/L 或 mg/dL）。</p>
+        <h3>2. 如何開啟相機權限？</h3>
+        <p>前往 iPhone 的設定 &gt; 血壓隨手拍 &gt; 相機。也可使用手動輸入。</p>
+        <h3>3. 為什麼家人檔案不會同步到 Apple 健康？</h3>
+        <p>只有本人主檔案經授權後才會同步；家人、示範與 LO/HI 非數值記錄不會寫入。</p>
+        <h3>4. 如何移轉資料或恢復 Pro？</h3>
+        <p>從設定的備份與還原匯出加密備份（.cuffsnapbackup），記住密碼後在新裝置匯入。使用原 Apple 帳號點選「恢復購買」。</p>
+      </div>
+      <div data-lang="es">
+        <h1>Soporte</h1>
+        <div class="doc-meta">Vigente desde el 16 de diciembre de 2026 · CuffSnap v1.0</div>
+        <div class="callout">Si tienes preguntas, sugerencias o problemas, envíanos un correo con el modelo del dispositivo y la versión de iOS. No adjuntes datos personales de salud. <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></div>
+        <h3>1. ¿Cómo mejorar la lectura de la pantalla?</h3>
+        <p>Llena el visor con la pantalla del medidor, mantén el teléfono paralelo y evita reflejos. Comprueba los valores, decimales y unidades (mmol/L o mg/dL) antes de guardar.</p>
+        <h3>2. ¿Cómo habilitar la cámara?</h3>
+        <p>En el iPhone, abre Ajustes &gt; CuffSnap &gt; Cámara. También puedes introducir los valores manualmente.</p>
+        <h3>3. ¿Por qué no se sincronizan los perfiles familiares con Salud de Apple?</h3>
+        <p>Solo se sincroniza el perfil principal con autorización. Los perfiles familiares, ejemplos y valores no numéricos LO/HI no se escriben en Salud.</p>
+        <h3>4. ¿Cómo transferir datos o restaurar Pro?</h3>
+        <p>Exporta una copia cifrada (.cuffsnapbackup) en los ajustes de copia y restauración, conserva la contraseña e impórtala en el nuevo dispositivo. Con la misma cuenta de Apple, pulsa Restaurar compras.</p>
+      </div>
+      <div data-lang="ja">
+        <h1>サポート</h1>
+        <div class="doc-meta">発効日：2026 年 12 月 16 日 · CuffSnap v1.0</div>
+        <div class="callout">ご質問、ご意見、不具合は端末の機種と iOS バージョンを添えてメールでお問い合わせください。個人の健康データは添付しないでください。 <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></div>
+        <h3>1. 画面認識の精度を上げるには？</h3>
+        <p>測定器の画面を枠内いっぱいに収め、スマートフォンを画面と平行にして反射を避けてください。保存前に数値、小数点、単位（mmol/L または mg/dL）を確認してください。</p>
+        <h3>2. カメラの権限を有効にするには？</h3>
+        <p>iPhone の「設定 &gt; CuffSnap &gt; カメラ」で許可します。手入力も利用できます。</p>
+        <h3>3. 家族のプロフィールが Apple ヘルスケアに同期されないのはなぜですか？</h3>
+        <p>明示的に許可された本人の主要プロフィールのみ同期されます。家族、サンプル、LO/HI の非数値データは書き込まれません。</p>
+        <h3>4. データを移行するには？ Pro を復元するには？</h3>
+        <p>設定のバックアップと復元から暗号化バックアップ（.cuffsnapbackup）を出力し、パスワードを保管して新端末で取り込みます。同じ Apple Account で「購入を復元」を選択してください。</p>
+      </div>
+      <div data-lang="de">
+        <h1>Support</h1>
+        <div class="doc-meta">Gültig ab 16. Dezember 2026 · CuffSnap v1.0</div>
+        <div class="callout">Bei Fragen, Vorschlägen oder Problemen senden Sie uns eine E-Mail mit Gerätemodell und iOS-Version. Bitte fügen Sie keine persönlichen Gesundheitsdaten bei. <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></div>
+        <h3>1. Wie verbessere ich die Display-Erkennung?</h3>
+        <p>Füllen Sie den Suchrahmen mit dem Messgerätedisplay, halten Sie das Smartphone parallel und vermeiden Sie Spiegelungen. Prüfen Sie vor dem Speichern Werte, Dezimalstellen und Einheiten (mmol/L oder mg/dL).</p>
+        <h3>2. Wie aktiviere ich die Kamera?</h3>
+        <p>Öffnen Sie auf dem iPhone Einstellungen &gt; CuffSnap &gt; Kamera. Eine manuelle Eingabe ist ebenfalls möglich.</p>
+        <h3>3. Warum werden Familienprofile nicht mit Apple Health synchronisiert?</h3>
+        <p>Nur das Hauptprofil wird nach ausdrücklicher Freigabe synchronisiert. Familienprofile, Beispieldaten und nicht numerische LO/HI-Werte werden nicht übertragen.</p>
+        <h3>4. Wie übertrage ich Daten oder stelle Pro wieder her?</h3>
+        <p>Exportieren Sie eine verschlüsselte Sicherung (.cuffsnapbackup), bewahren Sie das Passwort auf und importieren Sie die Datei auf dem neuen Gerät. Wählen Sie mit demselben Apple Account „Käufe wiederherstellen“.</p>
+      </div>
+      <div data-lang="fr">
+        <h1>Assistance</h1>
+        <div class="doc-meta">En vigueur le 16 décembre 2026 · CuffSnap v1.0</div>
+        <div class="callout">Pour toute question, suggestion ou difficulté, envoyez un e-mail avec le modèle de votre appareil et la version d’iOS. Ne joignez pas de données de santé personnelles. <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></div>
+        <h3>1. Comment améliorer la reconnaissance de l’écran ?</h3>
+        <p>Faites remplir le cadre par l’écran du lecteur, gardez le téléphone parallèle et évitez les reflets. Vérifiez les valeurs, les décimales et les unités (mmol/L ou mg/dL) avant d’enregistrer.</p>
+        <h3>2. Comment autoriser la caméra ?</h3>
+        <p>Sur l’iPhone, ouvrez Réglages &gt; CuffSnap &gt; Appareil photo. La saisie manuelle est également disponible.</p>
+        <h3>3. Pourquoi les profils familiaux ne sont-ils pas synchronisés avec Apple Santé ?</h3>
+        <p>Seul le profil principal est synchronisé après autorisation. Les profils familiaux, les exemples et les valeurs non numériques LO/HI ne sont pas écrits dans Santé.</p>
+        <h3>4. Comment transférer mes données ou restaurer Pro ?</h3>
+        <p>Exportez une sauvegarde chiffrée (.cuffsnapbackup), gardez le mot de passe et importez-la sur le nouvel appareil. Avec le même compte Apple, sélectionnez « Restaurer les achats ».</p>
+      </div>
+      <div data-lang="ko">
+        <h1>지원</h1>
+        <div class="doc-meta">시행일: 2026년 12월 16일 · CuffSnap v1.0</div>
+        <div class="callout">질문, 제안 또는 문제는 기기 모델과 iOS 버전을 포함해 이메일로 문의해 주세요. 개인 건강 데이터를 첨부하지 마세요. <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></div>
+        <h3>1. 화면 인식 정확도를 높이려면?</h3>
+        <p>측정기 화면이 촬영 틀을 채우도록 하고 휴대폰을 화면과 평행하게 유지하며 반사를 피하세요. 저장 전 숫자, 소수점 및 단위(mmol/L 또는 mg/dL)를 확인하세요.</p>
+        <h3>2. 카메라 권한을 켜려면?</h3>
+        <p>iPhone 설정 &gt; CuffSnap &gt; 카메라에서 허용하세요. 수동 입력도 가능합니다.</p>
+        <h3>3. 가족 프로필은 왜 Apple 건강에 동기화되지 않나요?</h3>
+        <p>사용자의 명시적 허가를 받은 기본 프로필만 동기화됩니다. 가족 프로필, 예시 및 숫자가 아닌 LO/HI는 기록되지 않습니다.</p>
+        <h3>4. 데이터를 옮기거나 Pro를 복원하려면?</h3>
+        <p>설정의 백업 및 복원에서 암호화된 백업(.cuffsnapbackup)을 내보내고 비밀번호를 보관한 후 새 기기에서 가져오세요. 동일 Apple 계정으로 구매 복원을 선택하세요.</p>
+      </div>
+      <div data-lang="pt-BR">
+        <h1>Suporte</h1>
+        <div class="doc-meta">Vigente desde 16 de dezembro de 2026 · CuffSnap v1.0</div>
+        <div class="callout">Para dúvidas, sugestões ou problemas, envie um e-mail com o modelo do aparelho e a versão do iOS. Não anexe dados pessoais de saúde. <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></div>
+        <h3>1. Como melhorar o reconhecimento da tela?</h3>
+        <p>Preencha o quadro com a tela do aparelho, mantenha o celular paralelo e evite reflexos. Confira os valores, as casas decimais e as unidades (mmol/L ou mg/dL) antes de salvar.</p>
+        <h3>2. Como habilitar a câmera?</h3>
+        <p>No iPhone, abra Ajustes &gt; CuffSnap &gt; Câmera. Você também pode digitar manualmente.</p>
+        <h3>3. Por que os perfis familiares não sincronizam com o Apple Saúde?</h3>
+        <p>Apenas o perfil principal é sincronizado após autorização explícita. Perfis familiares, exemplos e valores não numéricos LO/HI não são gravados.</p>
+        <h3>4. Como migrar dados ou restaurar o Pro?</h3>
+        <p>Exporte um backup criptografado (.cuffsnapbackup), guarde a senha e importe o arquivo no novo aparelho. Com a mesma Conta Apple, selecione Restaurar compras.</p>
+      </div>
     </article>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <span data-lang="zh">© 2026 血压随手拍 (CuffSnap). 个人健康读数记录工具，非医疗器械。</span>
-        <span data-lang="en">© 2026 CuffSnap. Personal meter-reading logbook. Not a medical device.</span>
+        <span data-lang="zh">© 2026 血压随手拍 (CuffSnap). 个人健康读数记录工具，非医疗器械。</span><span data-lang="zh-Hant">© 2026 血壓隨手拍 (CuffSnap)。個人健康數值記錄工具，非醫療器材。</span><span data-lang="en">© 2026 CuffSnap. Personal meter-reading logbook. Not a medical device.</span><span data-lang="es">© 2026 CuffSnap. Registro personal de mediciones. No es un dispositivo médico.</span><span data-lang="ja">© 2026 CuffSnap。個人用測定値記録ツール。医療機器ではありません。</span><span data-lang="de">© 2026 CuffSnap. Persönliches Messwerttagebuch. Kein Medizinprodukt.</span><span data-lang="fr">© 2026 CuffSnap. Carnet personnel de mesures. Ce n’est pas un dispositif médical.</span><span data-lang="ko">© 2026 CuffSnap. 개인 건강 측정값 기록 도구입니다. 의료기기가 아닙니다.</span><span data-lang="pt-BR">© 2026 CuffSnap. Diário pessoal de medições. Não é um dispositivo médico.</span>
         <!-- 中国大陆 ICP 备案号：完成工信部备案后取消注释并替换为实际备案号 -->
       </div>
       <div class="footer-links">
-        <a href="index.html"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
-        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
-        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="en">Terms</span></a>
+        <a href="index.html"><span data-lang="zh">首页</span><span data-lang="zh-Hant">首頁</span><span data-lang="en">Home</span><span data-lang="es">Inicio</span><span data-lang="ja">ホーム</span><span data-lang="de">Startseite</span><span data-lang="fr">Accueil</span><span data-lang="ko">홈</span><span data-lang="pt-BR">Início</span></a>
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="zh-Hant">隱私權政策</span><span data-lang="en">Privacy Policy</span><span data-lang="es">Política de privacidad</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="de">Datenschutzerklärung</span><span data-lang="fr">Politique de confidentialité</span><span data-lang="ko">개인정보 처리방침</span><span data-lang="pt-BR">Política de Privacidade</span></a>
+        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="zh-Hant">使用條款</span><span data-lang="en">Terms</span><span data-lang="es">Condiciones</span><span data-lang="ja">利用規約</span><span data-lang="de">Bedingungen</span><span data-lang="fr">Conditions</span><span data-lang="ko">이용 약관</span><span data-lang="pt-BR">Termos</span></a>
       </div>
     </div>
   </footer>

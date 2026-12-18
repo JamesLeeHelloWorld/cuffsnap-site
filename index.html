@@ -5,62 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>血压随手拍 (CuffSnap) — 拍屏记录血压血糖与医生一页纸 PDF</title>
   <meta name="description" content="血压随手拍 (CuffSnap)：对准外部家用血压计与血糖仪屏幕离线抄录读数，支持连测会话、复诊 7 天计划与复诊参考汇总 PDF 导出。">
+  <link rel="alternate" hreflang="zh-Hans" href="?lang=zh">
+  <link rel="alternate" hreflang="zh-Hant" href="?lang=zh-Hant">
+  <link rel="alternate" hreflang="en" href="?lang=en">
+  <link rel="alternate" hreflang="es" href="?lang=es">
+  <link rel="alternate" hreflang="ja" href="?lang=ja">
+  <link rel="alternate" hreflang="de" href="?lang=de">
+  <link rel="alternate" hreflang="fr" href="?lang=fr">
+  <link rel="alternate" hreflang="ko" href="?lang=ko">
+  <link rel="alternate" hreflang="pt-BR" href="?lang=pt-BR">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    // 根据 URL 参数 ?lang=zh|en 或浏览器语言初始化显示语言
-    (function () {
-      function resolveLang() {
-        try {
-          var q = new URLSearchParams(window.location.search).get("lang");
-          if (q === "en" || q === "zh") return q;
-          var saved = window.localStorage.getItem("cuffsnap_lang");
-          if (saved === "en" || saved === "zh") return saved;
-        } catch (e) {}
-        return (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
-      }
-      window.setSiteLang = function (lang, persist) {
-        if (lang !== "zh" && lang !== "en") lang = "zh";
-        document.documentElement.setAttribute("data-active-lang", lang);
-        document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hans" : "en");
-        if (persist !== false) {
-          try { window.localStorage.setItem("cuffsnap_lang", lang); } catch (e) {}
-        }
-        var btns = document.querySelectorAll(".lang-btn");
-        for (var i = 0; i < btns.length; i++) {
-          var active = btns[i].getAttribute("data-set-lang") === lang;
-          btns[i].classList.toggle("active", active);
-          btns[i].setAttribute("aria-pressed", active ? "true" : "false");
-        }
-      };
-      document.addEventListener("DOMContentLoaded", function () {
-        window.setSiteLang(resolveLang(), false);
-      });
-    })();
-  </script>
+  <script src="language.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
         <span class="brand-mark">BP</span>
-        <span data-lang="zh">血压随手拍</span>
-        <span data-lang="en">CuffSnap</span>
+        <span data-lang="zh">血压随手拍</span><span data-lang="zh-Hant">血壓隨手拍</span><span data-lang="en">CuffSnap</span><span data-lang="es">CuffSnap</span><span data-lang="ja">CuffSnap</span><span data-lang="de">CuffSnap</span><span data-lang="fr">CuffSnap</span><span data-lang="ko">CuffSnap</span><span data-lang="pt-BR">CuffSnap</span>
       </a>
       <nav class="nav-links">
-        <a href="index.html" class="active"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
-        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
-        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="en">Terms</span></a>
-        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <a href="index.html" class="active"><span data-lang="zh">首页</span><span data-lang="zh-Hant">首頁</span><span data-lang="en">Home</span><span data-lang="es">Inicio</span><span data-lang="ja">ホーム</span><span data-lang="de">Startseite</span><span data-lang="fr">Accueil</span><span data-lang="ko">홈</span><span data-lang="pt-BR">Início</span></a>
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="zh-Hant">隱私權政策</span><span data-lang="en">Privacy Policy</span><span data-lang="es">Política de privacidad</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="de">Datenschutzerklärung</span><span data-lang="fr">Politique de confidentialité</span><span data-lang="ko">개인정보 처리방침</span><span data-lang="pt-BR">Política de Privacidade</span></a>
+        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="zh-Hant">使用條款</span><span data-lang="en">Terms</span><span data-lang="es">Condiciones</span><span data-lang="ja">利用規約</span><span data-lang="de">Bedingungen</span><span data-lang="fr">Conditions</span><span data-lang="ko">이용 약관</span><span data-lang="pt-BR">Termos</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="zh-Hant">技術支援</span><span data-lang="en">Support</span><span data-lang="es">Soporte</span><span data-lang="ja">サポート</span><span data-lang="de">Support</span><span data-lang="fr">Assistance</span><span data-lang="ko">지원</span><span data-lang="pt-BR">Suporte</span></a>
         <div class="lang-switcher" role="group" aria-label="Language">
-          <button type="button" class="lang-btn active" data-set-lang="zh" onclick="setSiteLang('zh')">简体中文</button>
-          <button type="button" class="lang-btn" data-set-lang="en" onclick="setSiteLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" onclick="setSiteLang('zh')">简体中文</button>
+          <button type="button" class="lang-btn" data-set-lang="zh-Hant" onclick="setSiteLang('zh-Hant')">繁體中文</button>
+          <button type="button" class="lang-btn" data-set-lang="en" onclick="setSiteLang('en')">English</button>
+          <button type="button" class="lang-btn" data-set-lang="es" onclick="setSiteLang('es')">Español</button>
+          <button type="button" class="lang-btn" data-set-lang="ja" onclick="setSiteLang('ja')">日本語</button>
+          <button type="button" class="lang-btn" data-set-lang="de" onclick="setSiteLang('de')">Deutsch</button>
+          <button type="button" class="lang-btn" data-set-lang="fr" onclick="setSiteLang('fr')">Français</button>
+          <button type="button" class="lang-btn" data-set-lang="ko" onclick="setSiteLang('ko')">한국어</button>
+          <button type="button" class="lang-btn" data-set-lang="pt-BR" onclick="setSiteLang('pt-BR')">Português (Brasil)</button>
         </div>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
+    <section class="hero" data-original-home="true">
       <span class="hero-badge" data-lang="zh">iOS 18+ 原生应用 · 纯本机存储 · 无广告零追踪</span>
       <span class="hero-badge" data-lang="en">Native iOS 18+ · On-Device Storage · Zero Ads &amp; Zero Tracking</span>
 
@@ -82,7 +67,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-original-home="true">
       <h2 class="section-title" data-lang="zh">核心功能与数据边界</h2>
       <h2 class="section-title" data-lang="en">Core Features &amp; Data Boundaries</h2>
       <div class="grid-2">
@@ -113,7 +98,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-original-home="true">
       <h2 class="section-title" data-lang="zh">免费额度与 Pro 透明方案（中国大陆参考价）</h2>
       <h2 class="section-title" data-lang="en">Free Tier &amp; Pro Plans</h2>
       <div class="card">
@@ -123,21 +108,35 @@
         </p>
         <p data-lang="en">
           <strong>Free Forever (Ad-Free):</strong> Unlimited manual entry and sessions, 1 local profile, 14-day trends, 20 lifetime BP OCR scans, 20 lifetime glucose OCR scans, and 1 lifetime doctor PDF export.<br>
-          <strong>CuffSnap Pro (Family Shareable):</strong> Monthly $3.99/mo, Quarterly $10.99/3 mo (up to 6 profiles); Annual $12.99/yr (with 7-day free trial for eligible accounts) and Lifetime $24.99 one-time (up to 99 profiles) for unlimited scans, exports, and full trends.
+          <strong>CuffSnap Pro (Family Shareable):</strong> Monthly $1.99/mo, Quarterly $5.49/3 mo (up to 6 profiles); Annual $6.49/yr (with 7-day free trial for eligible accounts) and Lifetime $12.49 one-time (up to 99 profiles) for unlimited scans, exports, and full trends.
         </p>
       </div>
     </section>
 
+    <section class="hero" data-lang="zh-Hant"><h1>血壓隨手拍: 離線血壓與血糖數值記錄本</h1><p class="hero-subtitle">使用相機拍攝外部血壓計或血糖機螢幕，在本機辨識後核對儲存。支援 60 秒連測、7 天回診計畫、早晚趨勢與醫師單頁 PDF。</p><div class="disclaimer-banner">血壓隨手拍僅記錄與整理外部認證家用血壓計及血糖機的測量數值。本 App 不會直接測量人體血壓或血糖，也不提供線上問診、疾病診斷、用藥計算或醫療建議。公開指南的參考區間僅供客觀對照，健康決策及用藥調整請諮詢執業醫師。</div></section>
+    <section class="section" data-lang="zh-Hant"><h2 class="section-title">核心功能</h2><div class="card"><p>本機離線掃描；手動輸入；早晚趨勢；A4/Letter 黑白 PDF、Excel、CSV；加密備份；本人主檔案可選 Apple 健康同步。</p></div><h2 class="section-title">免費與 Pro 方案</h2><div class="card"><p>免費版無廣告。Pro 支援 Apple 家人共享。月付／季付最多 6 位成員，年付／終身最多 99 位。年付符合資格者可試用 7 天，價格依 App Store 地區顯示。</p><p>免費版永久無廣告，提供不限次手動輸入及連測、1 個本機成員檔案、最近 14 天趨勢、血壓與血糖拍照辨識各 20 次（終身累計），以及 1 次醫師 PDF 匯出（所有類型共用）。Pro 提供無限辨識、PDF/Excel 匯出、完整歷史趨勢，以及月付／季付最多 6 位、年付／終身買斷最多 99 位成員。所有四種方案均支援 Apple 家人共享。</p></div></section>
+    <section class="hero" data-lang="es"><h1>CuffSnap: Registro sin conexión de presión arterial y glucosa</h1><p class="hero-subtitle">Fotografía la pantalla del tensiómetro o glucómetro externo, verifica los resultados y guárdalos en el dispositivo. Incluye sesiones con 60 segundos de reposo, registro de 7 días, tendencias mañana/noche y PDF de una página para el médico.</p><div class="disclaimer-banner">CuffSnap solo registra y organiza lecturas de tensiómetros y glucómetros externos certificados de uso doméstico. No mide directamente la presión arterial ni la glucosa, ni ofrece consultas, diagnósticos, cálculos de dosis o asesoramiento médico. Los intervalos de las guías publicadas sirven únicamente como referencia; consulta a un profesional sanitario autorizado.</div></section>
+    <section class="section" data-lang="es"><h2 class="section-title">Funciones principales</h2><div class="card"><p>Lectura local sin conexión, entrada manual, tendencias, PDF A4/Letter en blanco y negro, Excel, CSV, copias cifradas y sincronización opcional con Salud de Apple para el perfil principal.</p></div><h2 class="section-title">Plan gratuito y Pro</h2><div class="card"><p>Sin anuncios. Pro admite En familia de Apple, hasta 6 perfiles en planes mensual/trimestral o 99 en anual/de por vida. Prueba anual de 7 días para cuentas elegibles. Precios según tu App Store.</p><p>El plan gratuito, sin anuncios, incluye entradas manuales y sesiones ilimitadas, 1 perfil local, tendencias de 14 días, 20 escaneos de presión arterial y 20 de glucosa acumulados de por vida y 1 exportación de PDF para el médico en total. Pro ofrece escaneos y exportaciones PDF/Excel ilimitados, historial completo y hasta 6 perfiles con los planes mensual/trimestral o 99 con el anual/de por vida. Los cuatro planes admiten En familia de Apple.</p></div></section>
+    <section class="hero" data-lang="ja"><h1>CuffSnap: 血圧・血糖のオフライン記録</h1><p class="hero-subtitle">外部測定器の画面を撮影し、端末上で認識した数値を確認して保存します。60 秒の休憩を含む測定セッション、7 日間の受診前記録、朝夕の推移、医師用 1 ページ PDF に対応します。</p><div class="disclaimer-banner">CuffSnap は認証された家庭用血圧計・血糖測定器の測定値を記録し整理するためのアプリです。血圧や血糖値を直接測定する機能はなく、診察、診断、薬剤用量の計算、医療上の助言を提供しません。公開ガイドラインの基準範囲は客観的な比較用です。健康や服薬に関する判断は医師に相談してください。</div></section>
+    <section class="section" data-lang="ja"><h2 class="section-title">主な機能</h2><div class="card"><p>端末内のオフライン認識、手入力、推移、A4/Letter 白黒 PDF、Excel、CSV、暗号化バックアップ、および本人プロフィールの任意の Apple ヘルスケア同期。</p></div><h2 class="section-title">無料プランと Pro</h2><div class="card"><p>広告なし。Pro はファミリー共有対応。月額・3か月は最大 6 件、年額・買い切りは最大 99 件。対象者は年額 7 日間無料トライアル。料金は App Store で確認できます。</p><p>広告なしの無料プランでは手入力と測定セッションが無制限、端末内プロフィール 1 件、14 日間の推移、血圧と血糖のスキャン各 20 回（累計）、医師用 PDF の出力 1 回（全種類共通）を利用できます。Pro はスキャン、PDF／Excel 出力、全期間の推移が無制限で、月額・3か月プランは最大 6 件、年額・買い切りは最大 99 件のプロフィールに対応します。全 4 プランが Apple のファミリー共有に対応します。</p></div></section>
+    <section class="hero" data-lang="de"><h1>CuffSnap: Offline-Tagebuch für Blutdruck und Blutzucker</h1><p class="hero-subtitle">Fotografieren Sie das Display eines externen Messgeräts, prüfen Sie die lokal erkannten Werte und speichern Sie sie. Messreihen mit 60 Sekunden Pause, 7-Tage-Protokoll vor dem Arztbesuch, Morgen-/Abend-Verläufe und einseitiger Arzt-PDF-Bericht.</p><div class="disclaimer-banner">CuffSnap erfasst und organisiert ausschließlich Messwerte zertifizierter externer Blutdruck- und Blutzuckermessgeräte für den Heimgebrauch. Die App misst weder Blutdruck noch Blutzucker selbst und bietet keine Diagnose, Beratung, Therapie oder Dosierungsberechnung. Veröffentlichte Leitlinien dienen nur als Vergleich. Wenden Sie sich bei medizinischen Entscheidungen an eine ärztliche Fachperson.</div></section>
+    <section class="section" data-lang="de"><h2 class="section-title">Hauptfunktionen</h2><div class="card"><p>Lokale Offline-Erkennung, manuelle Eingabe, Verläufe, A4/Letter-Schwarzweiß-PDF, Excel, CSV, verschlüsselte Sicherungen und optionale Apple-Health-Synchronisierung für das Hauptprofil.</p></div><h2 class="section-title">Kostenlose Version und Pro</h2><div class="card"><p>Werbefrei. Pro unterstützt Familienfreigabe, bis zu 6 Profile (Monat/Quartal) oder 99 (Jahr/Lebenszeit). Berechtigte Neukunden erhalten 7 Tage Gratis-Testphase beim Jahresabo. Preise im App Store.</p><p>Die werbefreie kostenlose Version bietet unbegrenzte manuelle Eingaben und Messreihen, 1 lokales Profil, 14-Tage-Verläufe, jeweils 20 Blutdruck- und Blutzucker-Scans insgesamt sowie 1 Arzt-PDF-Export insgesamt. Pro bietet unbegrenzte Scans und PDF-/Excel-Exporte, vollständige Verläufe und bis zu 6 Profile (Monat/Quartal) oder 99 Profile (Jahr/Lebenszeit). Alle vier Tarife unterstützen Apples Familienfreigabe.</p></div></section>
+    <section class="hero" data-lang="fr"><h1>CuffSnap: Carnet hors ligne de tension et de glycémie</h1><p class="hero-subtitle">Photographiez l’écran d’un appareil externe, vérifiez les valeurs reconnues localement et enregistrez-les. Séries avec pause de 60 secondes, journal de 7 jours avant consultation, tendances matin/soir et PDF d’une page pour le médecin.</p><div class="disclaimer-banner">CuffSnap sert uniquement à enregistrer et organiser des mesures issues de tensiomètres et lecteurs de glycémie externes certifiés. L’application ne mesure pas directement la pression artérielle ni la glycémie et ne fournit ni diagnostic, consultation, calcul de dose ni avis médical. Les valeurs des recommandations publiées sont fournies à titre de comparaison. Consultez un professionnel de santé qualifié.</div></section>
+    <section class="section" data-lang="fr"><h2 class="section-title">Fonctions principales</h2><div class="card"><p>Reconnaissance hors ligne sur l’appareil, saisie manuelle, tendances, PDF A4/Letter en noir et blanc, Excel, CSV, sauvegardes chiffrées et synchronisation facultative avec Apple Santé pour le profil principal.</p></div><h2 class="section-title">Offre gratuite et Pro</h2><div class="card"><p>Sans publicité. Pro prend en charge le partage familial, jusqu’à 6 profils en mensuel/trimestriel ou 99 en annuel/à vie. Essai annuel de 7 jours pour les comptes éligibles. Tarifs selon l’App Store.</p><p>L’offre gratuite sans publicité inclut la saisie manuelle et les séries de mesures illimitées, 1 profil local, les tendances sur 14 jours, 20 lectures de tension et 20 de glycémie par photo au total, ainsi qu’un export PDF pour le médecin au total. Pro inclut les lectures et les exports PDF/Excel illimités, l’historique complet et jusqu’à 6 profils (mensuel/trimestriel) ou 99 profils (annuel/à vie). Les quatre offres sont compatibles avec le partage familial Apple.</p></div></section>
+    <section class="hero" data-lang="ko"><h1>CuffSnap: 오프라인 혈압·혈당 기록장</h1><p class="hero-subtitle">외부 측정기 화면을 촬영하고 기기에서 인식한 값을 확인한 후 저장하세요. 60초 휴식 측정 세션, 진료 전 7일 기록, 아침·저녁 추세 및 의료진용 1페이지 PDF를 제공합니다.</p><div class="disclaimer-banner">CuffSnap은 인증된 외부 가정용 혈압계와 혈당계의 측정값을 기록하고 정리하는 앱입니다. 혈압이나 혈당을 직접 측정하지 않으며 진료, 진단, 약물 용량 계산 또는 의학적 조언을 제공하지 않습니다. 공개 지침의 기준 범위는 비교용이며 건강 관련 결정은 의료 전문가와 상의하세요.</div></section>
+    <section class="section" data-lang="ko"><h2 class="section-title">주요 기능</h2><div class="card"><p>기기 내 오프라인 인식, 수동 입력, 추세, A4/Letter 흑백 PDF, Excel, CSV, 암호화 백업 및 기본 프로필의 선택적 Apple 건강 동기화.</p></div><h2 class="section-title">무료 및 Pro 플랜</h2><div class="card"><p>광고가 없습니다. Pro는 가족 공유, 월간·분기 최대 6개 또는 연간·평생 최대 99개 프로필을 지원합니다. 자격 있는 계정은 연간 7일 무료 체험을 제공합니다. 가격은 App Store에서 확인하세요.</p><p>광고 없는 무료 플랜은 무제한 수동 입력과 연속 측정 세션, 로컬 프로필 1개, 최근 14일 추세, 혈압·혈당 스캔 각 평생 20회 및 의료진용 PDF 내보내기 평생 1회를 제공합니다. Pro는 무제한 스캔 및 PDF/Excel 내보내기, 전체 추세, 월간·분기 플랜 최대 6개 또는 연간·평생 구매 최대 99개 프로필을 지원합니다. 네 가지 플랜 모두 Apple 가족 공유를 지원합니다.</p></div></section>
+    <section class="hero" data-lang="pt-BR"><h1>CuffSnap: Diário offline de pressão arterial e glicemia</h1><p class="hero-subtitle">Fotografe a tela de um aparelho externo, confira os números reconhecidos no dispositivo e salve. Inclui sessões com descanso de 60 segundos, registro de 7 dias antes da consulta, tendências manhã/noite e PDF de uma página para o médico.</p><div class="disclaimer-banner">O CuffSnap apenas registra e organiza leituras de aparelhos externos certificados de pressão arterial e glicemia para uso doméstico. Ele não mede pressão ou glicemia diretamente e não oferece consultas, diagnósticos, cálculo de doses nem orientação médica. Os intervalos das diretrizes publicadas são apenas referências para comparação. Consulte um profissional de saúde qualificado.</div></section>
+    <section class="section" data-lang="pt-BR"><h2 class="section-title">Principais funções</h2><div class="card"><p>Reconhecimento local offline, registro manual, tendências, PDF A4/Letter em preto e branco, Excel, CSV, backups criptografados e sincronização opcional com Apple Saúde para o perfil principal.</p></div><h2 class="section-title">Plano gratuito e Pro</h2><div class="card"><p>Sem anúncios. Pro oferece Compartilhamento Familiar, até 6 perfis no mensal/trimestral ou 99 no anual/vitalício. Teste anual grátis por 7 dias para contas elegíveis. Preços na App Store.</p><p>O plano gratuito sem anúncios inclui registros manuais e sessões ilimitadas, 1 perfil local, tendências de 14 dias, 20 leituras por foto de pressão e 20 de glicemia ao longo da vida, além de 1 exportação de PDF para o médico no total. O Pro inclui leituras e exportações PDF/Excel ilimitadas, histórico completo e até 6 perfis nos planos mensal/trimestral ou 99 nos planos anual/vitalício. Os quatro planos oferecem Compartilhamento Familiar da Apple.</p></div></section>
     <section class="section">
       <h2 class="section-title" data-lang="zh">权威医学指南文献出处（仅作客观参考区间对照）</h2>
-      <h2 class="section-title" data-lang="en">Published Guideline Citations (Objective Reference Ranges Only)</h2>
+      <h2 class="section-title" data-lang="en">Published Guideline Citations (Objective Reference Ranges Only)</h2><h2 class="section-title" data-lang="zh-Hant">公開指南文獻（僅供參考）</h2><h2 class="section-title" data-lang="es">Guías publicadas (solo referencia)</h2><h2 class="section-title" data-lang="ja">公開ガイドライン（参考用）</h2><h2 class="section-title" data-lang="de">Veröffentlichte Leitlinien (nur Referenz)</h2><h2 class="section-title" data-lang="fr">Recommandations publiées (à titre de référence)</h2><h2 class="section-title" data-lang="ko">공개 지침 문헌 (참고용)</h2><h2 class="section-title" data-lang="pt-BR">Diretrizes publicadas (apenas referência)</h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th><span data-lang="zh">机构 / 适用地区</span><span data-lang="en">Organization / Region</span></th>
-              <th><span data-lang="zh">指南文献名称</span><span data-lang="en">Guideline Title</span></th>
-              <th><span data-lang="zh">年份</span><span data-lang="en">Year</span></th>
+              <th><span data-lang="zh">机构 / 适用地区</span><span data-lang="en">Organization / Region</span><span data-lang="zh-Hant">機構／地區</span><span data-lang="es">Organización / región</span><span data-lang="ja">機関 / 地域</span><span data-lang="de">Organisation / Region</span><span data-lang="fr">Organisation / région</span><span data-lang="ko">기관 / 지역</span><span data-lang="pt-BR">Organização / região</span></th>
+              <th><span data-lang="zh">指南文献名称</span><span data-lang="en">Guideline Title</span><span data-lang="zh-Hant">指南名稱</span><span data-lang="es">Título de la guía</span><span data-lang="ja">ガイドライン名</span><span data-lang="de">Leitlinientitel</span><span data-lang="fr">Titre de la recommandation</span><span data-lang="ko">지침 제목</span><span data-lang="pt-BR">Título da diretriz</span></th>
+              <th><span data-lang="zh">年份</span><span data-lang="en">Year</span><span data-lang="zh-Hant">年份</span><span data-lang="es">Año</span><span data-lang="ja">年</span><span data-lang="de">Jahr</span><span data-lang="fr">Année</span><span data-lang="ko">연도</span><span data-lang="pt-BR">Ano</span></th>
             </tr>
           </thead>
           <tbody>
@@ -161,14 +160,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <span data-lang="zh">© 2026 血压随手拍 (CuffSnap). 个人健康读数记录工具，非医疗器械。</span>
-        <span data-lang="en">© 2026 CuffSnap. Personal meter-reading logbook. Not a medical device.</span>
+        <span data-lang="zh">© 2026 血压随手拍 (CuffSnap). 个人健康读数记录工具，非医疗器械。</span><span data-lang="zh-Hant">© 2026 血壓隨手拍 (CuffSnap)。個人健康數值記錄工具，非醫療器材。</span><span data-lang="en">© 2026 CuffSnap. Personal meter-reading logbook. Not a medical device.</span><span data-lang="es">© 2026 CuffSnap. Registro personal de mediciones. No es un dispositivo médico.</span><span data-lang="ja">© 2026 CuffSnap。個人用測定値記録ツール。医療機器ではありません。</span><span data-lang="de">© 2026 CuffSnap. Persönliches Messwerttagebuch. Kein Medizinprodukt.</span><span data-lang="fr">© 2026 CuffSnap. Carnet personnel de mesures. Ce n’est pas un dispositif médical.</span><span data-lang="ko">© 2026 CuffSnap. 개인 건강 측정값 기록 도구입니다. 의료기기가 아닙니다.</span><span data-lang="pt-BR">© 2026 CuffSnap. Diário pessoal de medições. Não é um dispositivo médico.</span>
         <!-- 中国大陆 ICP 备案号：完成工信部备案后取消注释并替换为实际备案号，例如：<span data-lang="zh"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备XXXXXXXX号-2A</a></span> -->
       </div>
       <div class="footer-links">
-        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
-        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="en">Terms</span></a>
-        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="zh-Hant">隱私權政策</span><span data-lang="en">Privacy Policy</span><span data-lang="es">Política de privacidad</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="de">Datenschutzerklärung</span><span data-lang="fr">Politique de confidentialité</span><span data-lang="ko">개인정보 처리방침</span><span data-lang="pt-BR">Política de Privacidade</span></a>
+        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="zh-Hant">使用條款</span><span data-lang="en">Terms</span><span data-lang="es">Condiciones</span><span data-lang="ja">利用規約</span><span data-lang="de">Bedingungen</span><span data-lang="fr">Conditions</span><span data-lang="ko">이용 약관</span><span data-lang="pt-BR">Termos</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="zh-Hant">技術支援</span><span data-lang="en">Support</span><span data-lang="es">Soporte</span><span data-lang="ja">サポート</span><span data-lang="de">Support</span><span data-lang="fr">Assistance</span><span data-lang="ko">지원</span><span data-lang="pt-BR">Suporte</span></a>
       </div>
     </div>
   </footer>

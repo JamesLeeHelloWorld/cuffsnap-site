@@ -70,10 +70,18 @@ a:hover {
 }
 
 /* 语言切换控制 */
-[data-active-lang="zh"] [data-lang="en"],
-[data-active-lang="en"] [data-lang="zh"] {
+[data-active-lang="zh"] [data-lang]:not([data-lang="zh"]),
+[data-active-lang="zh-Hant"] [data-lang]:not([data-lang="zh-Hant"]),
+[data-active-lang="en"] [data-lang]:not([data-lang="en"]),
+[data-active-lang="es"] [data-lang]:not([data-lang="es"]),
+[data-active-lang="ja"] [data-lang]:not([data-lang="ja"]),
+[data-active-lang="de"] [data-lang]:not([data-lang="de"]),
+[data-active-lang="fr"] [data-lang]:not([data-lang="fr"]),
+[data-active-lang="ko"] [data-lang]:not([data-lang="ko"]),
+[data-active-lang="pt-BR"] [data-lang]:not([data-lang="pt-BR"]) {
   display: none !important;
 }
+[data-active-lang]:not([data-active-lang="zh"]):not([data-active-lang="en"]) [data-original-home] { display: none !important; }
 
 /* 顶部导航栏 */
 .site-header {
@@ -139,6 +147,7 @@ a:hover {
 
 .lang-switcher {
   display: inline-flex;
+  flex-wrap: wrap;
   background: var(--subtle-bg);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-pill);

@@ -5,54 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>使用条款与订阅协议 — 血压随手拍 (CuffSnap)</title>
   <meta name="description" content="血压随手拍 (CuffSnap) 使用条款、StoreKit 2 自动续期订阅说明与非医疗器械免责声明。">
+  <link rel="alternate" hreflang="zh-Hans" href="?lang=zh">
+  <link rel="alternate" hreflang="zh-Hant" href="?lang=zh-Hant">
+  <link rel="alternate" hreflang="en" href="?lang=en">
+  <link rel="alternate" hreflang="es" href="?lang=es">
+  <link rel="alternate" hreflang="ja" href="?lang=ja">
+  <link rel="alternate" hreflang="de" href="?lang=de">
+  <link rel="alternate" hreflang="fr" href="?lang=fr">
+  <link rel="alternate" hreflang="ko" href="?lang=ko">
+  <link rel="alternate" hreflang="pt-BR" href="?lang=pt-BR">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    (function () {
-      function resolveLang() {
-        try {
-          var q = new URLSearchParams(window.location.search).get("lang");
-          if (q === "en" || q === "zh") return q;
-          var saved = window.localStorage.getItem("cuffsnap_lang");
-          if (saved === "en" || saved === "zh") return saved;
-        } catch (e) {}
-        return (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
-      }
-      window.setSiteLang = function (lang, persist) {
-        if (lang !== "zh" && lang !== "en") lang = "zh";
-        document.documentElement.setAttribute("data-active-lang", lang);
-        document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hans" : "en");
-        if (persist !== false) {
-          try { window.localStorage.setItem("cuffsnap_lang", lang); } catch (e) {}
-        }
-        var btns = document.querySelectorAll(".lang-btn");
-        for (var i = 0; i < btns.length; i++) {
-          var active = btns[i].getAttribute("data-set-lang") === lang;
-          btns[i].classList.toggle("active", active);
-          btns[i].setAttribute("aria-pressed", active ? "true" : "false");
-        }
-      };
-      document.addEventListener("DOMContentLoaded", function () {
-        window.setSiteLang(resolveLang(), false);
-      });
-    })();
-  </script>
+  <script src="language.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
         <span class="brand-mark">BP</span>
-        <span data-lang="zh">血压随手拍</span>
-        <span data-lang="en">CuffSnap</span>
+        <span data-lang="zh">血压随手拍</span><span data-lang="zh-Hant">血壓隨手拍</span><span data-lang="en">CuffSnap</span><span data-lang="es">CuffSnap</span><span data-lang="ja">CuffSnap</span><span data-lang="de">CuffSnap</span><span data-lang="fr">CuffSnap</span><span data-lang="ko">CuffSnap</span><span data-lang="pt-BR">CuffSnap</span>
       </a>
       <nav class="nav-links">
-        <a href="index.html"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
-        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
-        <a href="terms.html" class="active"><span data-lang="zh">使用条款</span><span data-lang="en">Terms</span></a>
-        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <a href="index.html"><span data-lang="zh">首页</span><span data-lang="zh-Hant">首頁</span><span data-lang="en">Home</span><span data-lang="es">Inicio</span><span data-lang="ja">ホーム</span><span data-lang="de">Startseite</span><span data-lang="fr">Accueil</span><span data-lang="ko">홈</span><span data-lang="pt-BR">Início</span></a>
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="zh-Hant">隱私權政策</span><span data-lang="en">Privacy Policy</span><span data-lang="es">Política de privacidad</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="de">Datenschutzerklärung</span><span data-lang="fr">Politique de confidentialité</span><span data-lang="ko">개인정보 처리방침</span><span data-lang="pt-BR">Política de Privacidade</span></a>
+        <a href="terms.html" class="active"><span data-lang="zh">使用条款</span><span data-lang="zh-Hant">使用條款</span><span data-lang="en">Terms</span><span data-lang="es">Condiciones</span><span data-lang="ja">利用規約</span><span data-lang="de">Bedingungen</span><span data-lang="fr">Conditions</span><span data-lang="ko">이용 약관</span><span data-lang="pt-BR">Termos</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="zh-Hant">技術支援</span><span data-lang="en">Support</span><span data-lang="es">Soporte</span><span data-lang="ja">サポート</span><span data-lang="de">Support</span><span data-lang="fr">Assistance</span><span data-lang="ko">지원</span><span data-lang="pt-BR">Suporte</span></a>
         <div class="lang-switcher" role="group" aria-label="Language">
-          <button type="button" class="lang-btn active" data-set-lang="zh" onclick="setSiteLang('zh')">简体中文</button>
-          <button type="button" class="lang-btn" data-set-lang="en" onclick="setSiteLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" onclick="setSiteLang('zh')">简体中文</button>
+          <button type="button" class="lang-btn" data-set-lang="zh-Hant" onclick="setSiteLang('zh-Hant')">繁體中文</button>
+          <button type="button" class="lang-btn" data-set-lang="en" onclick="setSiteLang('en')">English</button>
+          <button type="button" class="lang-btn" data-set-lang="es" onclick="setSiteLang('es')">Español</button>
+          <button type="button" class="lang-btn" data-set-lang="ja" onclick="setSiteLang('ja')">日本語</button>
+          <button type="button" class="lang-btn" data-set-lang="de" onclick="setSiteLang('de')">Deutsch</button>
+          <button type="button" class="lang-btn" data-set-lang="fr" onclick="setSiteLang('fr')">Français</button>
+          <button type="button" class="lang-btn" data-set-lang="ko" onclick="setSiteLang('ko')">한국어</button>
+          <button type="button" class="lang-btn" data-set-lang="pt-BR" onclick="setSiteLang('pt-BR')">Português (Brasil)</button>
         </div>
       </nav>
     </div>
@@ -106,8 +92,108 @@
           <li>Subscriptions renew automatically unless canceled at least <strong>24 hours before the end of the current period</strong> in <strong>Settings &gt; Apple Account &gt; Subscriptions</strong>.</li>
         </ul>
 
-        <h2>4. Standard EULA &amp; Contact</h2>
+        <h2>4. Local Data and Backups</h2>
+        <p>Data stays on your device. Export encrypted backups (.cuffsnapbackup) regularly and keep your password safe. If the device is lost, damaged or the app is uninstalled without a backup, the developer cannot recover data remotely. Uninstalling the app does not cancel a subscription. Use Restore Purchases with the same Apple Account to restore active purchases.</p>
+        <h2>5. Standard EULA &amp; Contact</h2>
         <p>Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Standard EULA</a> applies. Contact: <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a>.</p>
+      </div>
+      <div data-lang="zh-Hant">
+        <h1>使用條款與訂閱協議</h1>
+        <div class="doc-meta">生效日期：2026 年 12 月 16 日 · CuffSnap v1.0</div>
+        <h2>1. 醫療免責聲明</h2>
+        <p>血壓隨手拍僅記錄與整理外部認證家用血壓計及血糖機的測量數值。本 App 不會直接測量人體血壓或血糖，也不提供線上問診、疾病診斷、用藥計算或醫療建議。公開指南的參考區間僅供客觀對照，健康決策及用藥調整請諮詢執業醫師。</p>
+        <h2>2. 免費額度與 Pro 權益</h2>
+        <p>免費版永久無廣告，提供不限次手動輸入及連測、1 個本機成員檔案、最近 14 天趨勢、血壓與血糖拍照辨識各 20 次（終身累計），以及 1 次醫師 PDF 匯出（所有類型共用）。Pro 提供無限辨識、PDF/Excel 匯出、完整歷史趨勢，以及月付／季付最多 6 位、年付／終身買斷最多 99 位成員。所有四種方案均支援 Apple 家人共享。</p>
+        <h2>3. 自動續訂與終身買斷</h2>
+        <p>月付、季付、年付均為自動續訂，符合資格的新訂戶可享年付 7 天免費試用。終身買斷為一次性非消耗型購買，所有費用由 Apple 帳號支付。若要取消，請至少在當期結束前 24 小時前往「設定 &gt; Apple 帳號 &gt; 訂閱項目」。刪除 App 不會取消訂閱。更換裝置或重新安裝後，使用原 Apple 帳號點選「恢復購買」可恢復有效權益。</p>
+        <h2>4. 本機資料與備份</h2>
+        <p>資料儲存在裝置上。請在設定的備份與還原中定期匯出加密備份（.cuffsnapbackup），妥善保管密碼。若裝置遺失、損壞或解除安裝而未備份，開發者無法從遠端恢復資料。</p>
+        <h2>5. 適用協議與聯絡</h2>
+        <p>本 App 適用 Apple 標準終端使用者授權合約。 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a> · <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></p>
+      </div>
+      <div data-lang="es">
+        <h1>Condiciones de uso y suscripción</h1>
+        <div class="doc-meta">Vigente desde el 16 de diciembre de 2026 · CuffSnap v1.0</div>
+        <h2>1. Aviso médico</h2>
+        <p>CuffSnap solo registra y organiza lecturas de tensiómetros y glucómetros externos certificados de uso doméstico. No mide directamente la presión arterial ni la glucosa, ni ofrece consultas, diagnósticos, cálculos de dosis o asesoramiento médico. Los intervalos de las guías publicadas sirven únicamente como referencia; consulta a un profesional sanitario autorizado.</p>
+        <h2>2. Plan gratuito y CuffSnap Pro</h2>
+        <p>El plan gratuito, sin anuncios, incluye entradas manuales y sesiones ilimitadas, 1 perfil local, tendencias de 14 días, 20 escaneos de presión arterial y 20 de glucosa acumulados de por vida y 1 exportación de PDF para el médico en total. Pro ofrece escaneos y exportaciones PDF/Excel ilimitados, historial completo y hasta 6 perfiles con los planes mensual/trimestral o 99 con el anual/de por vida. Los cuatro planes admiten En familia de Apple.</p>
+        <h2>3. Suscripciones y compra de por vida</h2>
+        <p>Los planes mensual, trimestral y anual se renuevan automáticamente; el anual incluye una prueba gratuita de 7 días para los nuevos suscriptores que cumplan los requisitos. La compra de por vida es un pago único no consumible. Apple gestiona los pagos. Cancela en Ajustes &gt; Cuenta de Apple &gt; Suscripciones al menos 24 horas antes de que termine el período actual. Desinstalar la app no cancela la suscripción. Para recuperar derechos vigentes, usa Restaurar compras con la misma cuenta de Apple.</p>
+        <h2>4. Datos locales y copias de seguridad</h2>
+        <p>Los datos se almacenan en el dispositivo. Exporta periódicamente una copia cifrada (.cuffsnapbackup) desde los ajustes de copia y restauración y conserva la contraseña. Si pierdes, dañas o desinstalas el dispositivo sin una copia, el desarrollador no puede recuperar los datos de forma remota.</p>
+        <h2>5. Acuerdo aplicable y contacto</h2>
+        <p>Se aplica el acuerdo de licencia estándar de usuario final de Apple. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a> · <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></p>
+      </div>
+      <div data-lang="ja">
+        <h1>利用規約・サブスクリプション契約</h1>
+        <div class="doc-meta">発効日：2026 年 12 月 16 日 · CuffSnap v1.0</div>
+        <h2>1. 医療に関する免責事項</h2>
+        <p>CuffSnap は認証された家庭用血圧計・血糖測定器の測定値を記録し整理するためのアプリです。血圧や血糖値を直接測定する機能はなく、診察、診断、薬剤用量の計算、医療上の助言を提供しません。公開ガイドラインの基準範囲は客観的な比較用です。健康や服薬に関する判断は医師に相談してください。</p>
+        <h2>2. 無料プランと CuffSnap Pro</h2>
+        <p>広告なしの無料プランでは手入力と測定セッションが無制限、端末内プロフィール 1 件、14 日間の推移、血圧と血糖のスキャン各 20 回（累計）、医師用 PDF の出力 1 回（全種類共通）を利用できます。Pro はスキャン、PDF／Excel 出力、全期間の推移が無制限で、月額・3か月プランは最大 6 件、年額・買い切りは最大 99 件のプロフィールに対応します。全 4 プランが Apple のファミリー共有に対応します。</p>
+        <h2>3. 自動更新と買い切り</h2>
+        <p>月額、3か月、年額の各サブスクリプションは自動更新されます。対象となる新規加入者は年額プランの 7 日間無料トライアルを利用できます。買い切りは非消費型の一回払いです。料金は Apple Account で決済されます。解約するには現在の期間終了の少なくとも 24 時間前に「設定 &gt; Apple Account &gt; サブスクリプション」で操作してください。アプリを削除しても解約されません。再インストール時などは同じ Apple Account で「購入を復元」を選択してください。</p>
+        <h2>4. 端末内データとバックアップ</h2>
+        <p>データは端末に保存されます。設定のバックアップと復元から定期的に暗号化バックアップ（.cuffsnapbackup）を出力し、パスワードを安全に保管してください。端末の紛失、故障、アプリ削除でバックアップがない場合、開発者は遠隔で復元できません。</p>
+        <h2>5. 適用される契約とお問い合わせ</h2>
+        <p>Apple の標準エンドユーザー使用許諾契約が適用されます。 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a> · <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></p>
+      </div>
+      <div data-lang="de">
+        <h1>Nutzungsbedingungen und Abonnementvertrag</h1>
+        <div class="doc-meta">Gültig ab 16. Dezember 2026 · CuffSnap v1.0</div>
+        <h2>1. Medizinischer Hinweis</h2>
+        <p>CuffSnap erfasst und organisiert ausschließlich Messwerte zertifizierter externer Blutdruck- und Blutzuckermessgeräte für den Heimgebrauch. Die App misst weder Blutdruck noch Blutzucker selbst und bietet keine Diagnose, Beratung, Therapie oder Dosierungsberechnung. Veröffentlichte Leitlinien dienen nur als Vergleich. Wenden Sie sich bei medizinischen Entscheidungen an eine ärztliche Fachperson.</p>
+        <h2>2. Kostenlose Version und CuffSnap Pro</h2>
+        <p>Die werbefreie kostenlose Version bietet unbegrenzte manuelle Eingaben und Messreihen, 1 lokales Profil, 14-Tage-Verläufe, jeweils 20 Blutdruck- und Blutzucker-Scans insgesamt sowie 1 Arzt-PDF-Export insgesamt. Pro bietet unbegrenzte Scans und PDF-/Excel-Exporte, vollständige Verläufe und bis zu 6 Profile (Monat/Quartal) oder 99 Profile (Jahr/Lebenszeit). Alle vier Tarife unterstützen Apples Familienfreigabe.</p>
+        <h2>3. Abonnements und lebenslanger Kauf</h2>
+        <p>Monats-, Quartals- und Jahresabonnements verlängern sich automatisch. Berechtigte Neukunden können das Jahresabo 7 Tage kostenlos testen. Der lebenslange Kauf ist eine einmalige, nicht verbrauchbare In-App-Zahlung. Die Abrechnung erfolgt über den Apple Account. Kündigen Sie spätestens 24 Stunden vor Ablauf unter Einstellungen &gt; Apple Account &gt; Abonnements. Das Löschen der App beendet kein Abo. Aktive Käufe können mit demselben Apple Account über „Käufe wiederherstellen“ aktiviert werden.</p>
+        <h2>4. Lokale Daten und Sicherungen</h2>
+        <p>Daten verbleiben auf dem Gerät. Exportieren Sie regelmäßig eine verschlüsselte Sicherung (.cuffsnapbackup) in den Sicherungs- und Wiederherstellungseinstellungen und bewahren Sie das Passwort sicher auf. Bei Verlust, Beschädigung oder Deinstallation ohne Sicherung kann der Entwickler die Daten nicht aus der Ferne wiederherstellen.</p>
+        <h2>5. Geltender Vertrag und Kontakt</h2>
+        <p>Die Standard-Endbenutzerlizenz von Apple gilt. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a> · <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></p>
+      </div>
+      <div data-lang="fr">
+        <h1>Conditions d’utilisation et d’abonnement</h1>
+        <div class="doc-meta">En vigueur le 16 décembre 2026 · CuffSnap v1.0</div>
+        <h2>1. Avertissement médical</h2>
+        <p>CuffSnap sert uniquement à enregistrer et organiser des mesures issues de tensiomètres et lecteurs de glycémie externes certifiés. L’application ne mesure pas directement la pression artérielle ni la glycémie et ne fournit ni diagnostic, consultation, calcul de dose ni avis médical. Les valeurs des recommandations publiées sont fournies à titre de comparaison. Consultez un professionnel de santé qualifié.</p>
+        <h2>2. Offre gratuite et CuffSnap Pro</h2>
+        <p>L’offre gratuite sans publicité inclut la saisie manuelle et les séries de mesures illimitées, 1 profil local, les tendances sur 14 jours, 20 lectures de tension et 20 de glycémie par photo au total, ainsi qu’un export PDF pour le médecin au total. Pro inclut les lectures et les exports PDF/Excel illimités, l’historique complet et jusqu’à 6 profils (mensuel/trimestriel) ou 99 profils (annuel/à vie). Les quatre offres sont compatibles avec le partage familial Apple.</p>
+        <h2>3. Abonnements et achat à vie</h2>
+        <p>Les abonnements mensuel, trimestriel et annuel se renouvellent automatiquement. L’offre annuelle propose un essai gratuit de 7 jours aux nouveaux abonnés éligibles. L’achat à vie est un achat unique non consommable. Apple assure la facturation. Pour résilier, accédez à Réglages &gt; Compte Apple &gt; Abonnements au moins 24 heures avant la fin de la période en cours. Désinstaller l’app ne résilie pas l’abonnement. Pour récupérer les droits actifs, utilisez le même compte Apple et « Restaurer les achats ».</p>
+        <h2>4. Données locales et sauvegardes</h2>
+        <p>Les données restent sur l’appareil. Exportez régulièrement une sauvegarde chiffrée (.cuffsnapbackup) depuis les réglages de sauvegarde et de restauration et conservez le mot de passe. En cas de perte, dommage ou désinstallation sans sauvegarde, le développeur ne peut pas récupérer les données à distance.</p>
+        <h2>5. Contrat applicable et contact</h2>
+        <p>Le contrat de licence utilisateur final standard d’Apple s’applique. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a> · <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></p>
+      </div>
+      <div data-lang="ko">
+        <h1>이용 약관 및 구독 계약</h1>
+        <div class="doc-meta">시행일: 2026년 12월 16일 · CuffSnap v1.0</div>
+        <h2>1. 의학적 면책 조항</h2>
+        <p>CuffSnap은 인증된 외부 가정용 혈압계와 혈당계의 측정값을 기록하고 정리하는 앱입니다. 혈압이나 혈당을 직접 측정하지 않으며 진료, 진단, 약물 용량 계산 또는 의학적 조언을 제공하지 않습니다. 공개 지침의 기준 범위는 비교용이며 건강 관련 결정은 의료 전문가와 상의하세요.</p>
+        <h2>2. 무료 이용 및 CuffSnap Pro</h2>
+        <p>광고 없는 무료 플랜은 무제한 수동 입력과 연속 측정 세션, 로컬 프로필 1개, 최근 14일 추세, 혈압·혈당 스캔 각 평생 20회 및 의료진용 PDF 내보내기 평생 1회를 제공합니다. Pro는 무제한 스캔 및 PDF/Excel 내보내기, 전체 추세, 월간·분기 플랜 최대 6개 또는 연간·평생 구매 최대 99개 프로필을 지원합니다. 네 가지 플랜 모두 Apple 가족 공유를 지원합니다.</p>
+        <h2>3. 자동 갱신 구독 및 평생 구매</h2>
+        <p>월간, 분기, 연간 구독은 자동 갱신되며 자격을 갖춘 신규 구독자는 연간 플랜 7일 무료 체험을 이용할 수 있습니다. 평생 구매는 비소모성 일회성 결제입니다. Apple 계정으로 결제됩니다. 갱신을 취소하려면 현재 기간 종료 최소 24시간 전 설정 &gt; Apple 계정 &gt; 구독에서 취소하세요. 앱 삭제는 구독을 취소하지 않습니다. 같은 Apple 계정으로 구매 복원을 선택하면 유효한 구매 권한을 복구할 수 있습니다.</p>
+        <h2>4. 로컬 데이터 및 백업</h2>
+        <p>데이터는 기기에 저장됩니다. 설정의 백업 및 복원에서 암호화된 백업(.cuffsnapbackup)을 정기적으로 내보내고 비밀번호를 안전하게 보관하세요. 백업 없이 기기를 분실, 파손하거나 앱을 삭제하면 개발자가 원격으로 데이터를 복구할 수 없습니다.</p>
+        <h2>5. 적용되는 계약 및 문의</h2>
+        <p>Apple 표준 최종 사용자 사용권 계약이 적용됩니다. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a> · <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></p>
+      </div>
+      <div data-lang="pt-BR">
+        <h1>Termos de Uso e Contrato de Assinatura</h1>
+        <div class="doc-meta">Vigente desde 16 de dezembro de 2026 · CuffSnap v1.0</div>
+        <h2>1. Aviso médico</h2>
+        <p>O CuffSnap apenas registra e organiza leituras de aparelhos externos certificados de pressão arterial e glicemia para uso doméstico. Ele não mede pressão ou glicemia diretamente e não oferece consultas, diagnósticos, cálculo de doses nem orientação médica. Os intervalos das diretrizes publicadas são apenas referências para comparação. Consulte um profissional de saúde qualificado.</p>
+        <h2>2. Plano gratuito e CuffSnap Pro</h2>
+        <p>O plano gratuito sem anúncios inclui registros manuais e sessões ilimitadas, 1 perfil local, tendências de 14 dias, 20 leituras por foto de pressão e 20 de glicemia ao longo da vida, além de 1 exportação de PDF para o médico no total. O Pro inclui leituras e exportações PDF/Excel ilimitadas, histórico completo e até 6 perfis nos planos mensal/trimestral ou 99 nos planos anual/vitalício. Os quatro planos oferecem Compartilhamento Familiar da Apple.</p>
+        <h2>3. Assinaturas e compra vitalícia</h2>
+        <p>As assinaturas mensal, trimestral e anual são renovadas automaticamente. Novos assinantes elegíveis podem testar o plano anual gratuitamente por 7 dias. A compra vitalícia é única e não consumível. Os pagamentos são processados pela Apple. Cancele em Ajustes &gt; Conta Apple &gt; Assinaturas pelo menos 24 horas antes do fim do período atual. Desinstalar o app não cancela a assinatura. Use Restaurar compras com a mesma Conta Apple para recuperar os benefícios vigentes.</p>
+        <h2>4. Dados locais e backups</h2>
+        <p>Os dados ficam no aparelho. Exporte regularmente um backup criptografado (.cuffsnapbackup) nas configurações de backup e restauração e guarde a senha com segurança. Se o aparelho for perdido, danificado ou o aplicativo for desinstalado sem backup, o desenvolvedor não poderá restaurar os dados remotamente.</p>
+        <h2>5. Contrato aplicável e contato</h2>
+        <p>Aplica-se o contrato de licença de usuário final padrão da Apple. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a> · <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></p>
       </div>
     </article>
   </main>
@@ -115,14 +201,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <span data-lang="zh">© 2026 血压随手拍 (CuffSnap). 个人健康读数记录工具，非医疗器械。</span>
-        <span data-lang="en">© 2026 CuffSnap. Personal meter-reading logbook. Not a medical device.</span>
+        <span data-lang="zh">© 2026 血压随手拍 (CuffSnap). 个人健康读数记录工具，非医疗器械。</span><span data-lang="zh-Hant">© 2026 血壓隨手拍 (CuffSnap)。個人健康數值記錄工具，非醫療器材。</span><span data-lang="en">© 2026 CuffSnap. Personal meter-reading logbook. Not a medical device.</span><span data-lang="es">© 2026 CuffSnap. Registro personal de mediciones. No es un dispositivo médico.</span><span data-lang="ja">© 2026 CuffSnap。個人用測定値記録ツール。医療機器ではありません。</span><span data-lang="de">© 2026 CuffSnap. Persönliches Messwerttagebuch. Kein Medizinprodukt.</span><span data-lang="fr">© 2026 CuffSnap. Carnet personnel de mesures. Ce n’est pas un dispositif médical.</span><span data-lang="ko">© 2026 CuffSnap. 개인 건강 측정값 기록 도구입니다. 의료기기가 아닙니다.</span><span data-lang="pt-BR">© 2026 CuffSnap. Diário pessoal de medições. Não é um dispositivo médico.</span>
         <!-- 中国大陆 ICP 备案号：完成工信部备案后取消注释并替换为实际备案号 -->
       </div>
       <div class="footer-links">
-        <a href="index.html"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
-        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
-        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <a href="index.html"><span data-lang="zh">首页</span><span data-lang="zh-Hant">首頁</span><span data-lang="en">Home</span><span data-lang="es">Inicio</span><span data-lang="ja">ホーム</span><span data-lang="de">Startseite</span><span data-lang="fr">Accueil</span><span data-lang="ko">홈</span><span data-lang="pt-BR">Início</span></a>
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="zh-Hant">隱私權政策</span><span data-lang="en">Privacy Policy</span><span data-lang="es">Política de privacidad</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="de">Datenschutzerklärung</span><span data-lang="fr">Politique de confidentialité</span><span data-lang="ko">개인정보 처리방침</span><span data-lang="pt-BR">Política de Privacidade</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="zh-Hant">技術支援</span><span data-lang="en">Support</span><span data-lang="es">Soporte</span><span data-lang="ja">サポート</span><span data-lang="de">Support</span><span data-lang="fr">Assistance</span><span data-lang="ko">지원</span><span data-lang="pt-BR">Suporte</span></a>
       </div>
     </div>
   </footer>

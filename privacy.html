@@ -5,54 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>隐私政策 — 血压随手拍 (CuffSnap)</title>
   <meta name="description" content="血压随手拍 (CuffSnap) 隐私政策：纯本机存储、无账号无追踪、可选 Apple 健康同步、默认密码加密备份及中国大陆个人信息保护说明。">
+  <link rel="alternate" hreflang="zh-Hans" href="?lang=zh">
+  <link rel="alternate" hreflang="zh-Hant" href="?lang=zh-Hant">
+  <link rel="alternate" hreflang="en" href="?lang=en">
+  <link rel="alternate" hreflang="es" href="?lang=es">
+  <link rel="alternate" hreflang="ja" href="?lang=ja">
+  <link rel="alternate" hreflang="de" href="?lang=de">
+  <link rel="alternate" hreflang="fr" href="?lang=fr">
+  <link rel="alternate" hreflang="ko" href="?lang=ko">
+  <link rel="alternate" hreflang="pt-BR" href="?lang=pt-BR">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    (function () {
-      function resolveLang() {
-        try {
-          var q = new URLSearchParams(window.location.search).get("lang");
-          if (q === "en" || q === "zh") return q;
-          var saved = window.localStorage.getItem("cuffsnap_lang");
-          if (saved === "en" || saved === "zh") return saved;
-        } catch (e) {}
-        return (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
-      }
-      window.setSiteLang = function (lang, persist) {
-        if (lang !== "zh" && lang !== "en") lang = "zh";
-        document.documentElement.setAttribute("data-active-lang", lang);
-        document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hans" : "en");
-        if (persist !== false) {
-          try { window.localStorage.setItem("cuffsnap_lang", lang); } catch (e) {}
-        }
-        var btns = document.querySelectorAll(".lang-btn");
-        for (var i = 0; i < btns.length; i++) {
-          var active = btns[i].getAttribute("data-set-lang") === lang;
-          btns[i].classList.toggle("active", active);
-          btns[i].setAttribute("aria-pressed", active ? "true" : "false");
-        }
-      };
-      document.addEventListener("DOMContentLoaded", function () {
-        window.setSiteLang(resolveLang(), false);
-      });
-    })();
-  </script>
+  <script src="language.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
         <span class="brand-mark">BP</span>
-        <span data-lang="zh">血压随手拍</span>
-        <span data-lang="en">CuffSnap</span>
+        <span data-lang="zh">血压随手拍</span><span data-lang="zh-Hant">血壓隨手拍</span><span data-lang="en">CuffSnap</span><span data-lang="es">CuffSnap</span><span data-lang="ja">CuffSnap</span><span data-lang="de">CuffSnap</span><span data-lang="fr">CuffSnap</span><span data-lang="ko">CuffSnap</span><span data-lang="pt-BR">CuffSnap</span>
       </a>
       <nav class="nav-links">
-        <a href="index.html"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
-        <a href="privacy.html" class="active"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
-        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="en">Terms</span></a>
-        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <a href="index.html"><span data-lang="zh">首页</span><span data-lang="zh-Hant">首頁</span><span data-lang="en">Home</span><span data-lang="es">Inicio</span><span data-lang="ja">ホーム</span><span data-lang="de">Startseite</span><span data-lang="fr">Accueil</span><span data-lang="ko">홈</span><span data-lang="pt-BR">Início</span></a>
+        <a href="privacy.html" class="active"><span data-lang="zh">隐私政策</span><span data-lang="zh-Hant">隱私權政策</span><span data-lang="en">Privacy Policy</span><span data-lang="es">Política de privacidad</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="de">Datenschutzerklärung</span><span data-lang="fr">Politique de confidentialité</span><span data-lang="ko">개인정보 처리방침</span><span data-lang="pt-BR">Política de Privacidade</span></a>
+        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="zh-Hant">使用條款</span><span data-lang="en">Terms</span><span data-lang="es">Condiciones</span><span data-lang="ja">利用規約</span><span data-lang="de">Bedingungen</span><span data-lang="fr">Conditions</span><span data-lang="ko">이용 약관</span><span data-lang="pt-BR">Termos</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="zh-Hant">技術支援</span><span data-lang="en">Support</span><span data-lang="es">Soporte</span><span data-lang="ja">サポート</span><span data-lang="de">Support</span><span data-lang="fr">Assistance</span><span data-lang="ko">지원</span><span data-lang="pt-BR">Suporte</span></a>
         <div class="lang-switcher" role="group" aria-label="Language">
-          <button type="button" class="lang-btn active" data-set-lang="zh" onclick="setSiteLang('zh')">简体中文</button>
-          <button type="button" class="lang-btn" data-set-lang="en" onclick="setSiteLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" onclick="setSiteLang('zh')">简体中文</button>
+          <button type="button" class="lang-btn" data-set-lang="zh-Hant" onclick="setSiteLang('zh-Hant')">繁體中文</button>
+          <button type="button" class="lang-btn" data-set-lang="en" onclick="setSiteLang('en')">English</button>
+          <button type="button" class="lang-btn" data-set-lang="es" onclick="setSiteLang('es')">Español</button>
+          <button type="button" class="lang-btn" data-set-lang="ja" onclick="setSiteLang('ja')">日本語</button>
+          <button type="button" class="lang-btn" data-set-lang="de" onclick="setSiteLang('de')">Deutsch</button>
+          <button type="button" class="lang-btn" data-set-lang="fr" onclick="setSiteLang('fr')">Français</button>
+          <button type="button" class="lang-btn" data-set-lang="ko" onclick="setSiteLang('ko')">한국어</button>
+          <button type="button" class="lang-btn" data-set-lang="pt-BR" onclick="setSiteLang('pt-BR')">Português (Brasil)</button>
         </div>
       </nav>
     </div>
@@ -119,20 +105,103 @@
         <h2>7. Contact</h2>
         <p>If you have any questions about this Privacy Policy, please email <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a>.</p>
       </div>
+      <div data-lang="zh-Hant">
+        <h1>隱私權政策</h1>
+        <div class="doc-meta">生效日期：2026 年 12 月 16 日 · CuffSnap v1.0</div>
+        <p>1. <strong>裝置儲存</strong>：血壓隨手拍無需雲端帳號，也不含第三方廣告、追蹤或分析 SDK。成員檔案、血壓與血糖數值、用藥提醒及儀器照片預設儲存在本機，受 iOS 資料保護。</p>
+        <p>2. <strong>家人分享</strong>：App 不會建立公開分享連結。v1.0 僅透過 iOS 系統分享面板傳送您主動選擇的摘要或 PDF 報告，不會上傳健康資料至外部伺服器。</p>
+        <p>3. <strong>Apple 健康（HealthKit）</strong>：Apple 健康同步為選用功能，僅同步本人主要檔案的收縮壓、舒張壓、脈搏與血糖。家人檔案與範例數值不會寫入 Apple 健康。健康資料不會用於廣告、行銷或資料探勘。</p>
+        <p>4. <strong>相機與離線辨識</strong>：相機用於讀取外部認證家用血壓計與血糖機螢幕的數值（含 <code>LO</code>/<code>HI</code> 提示），以及拍攝藥品照片用於用藥提醒。辨識全程在本機完成。若開啟照片儲存，佐證照片預設留在本機。</p>
+        <p>5. <strong>匯出、備份、分享與刪除</strong>：您可匯出 PDF、Excel 或 CSV。備份包含所有成員的紀錄、用藥變更及已儲存的照片，預設使用您設定的密碼加密（<code>.cuffsnapbackup</code>）；若手動關閉加密，匯出的 JSON 檔案為明文，請妥善保管。刪除本機紀錄不會刪除 Apple 健康的資料或已匯出、分享的副本。</p>
+        <p>6. <strong>訂閱與使用條款</strong>：CuffSnap Pro 的購買和自動續訂由 App Store 處理。如需取消，請在目前週期結束至少 24 小時前前往「設定 &gt; Apple 帳號 &gt; 訂閱項目」。本 App 適用 Apple 標準終端使用者授權合約（EULA）：<code>https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</code>。</p>
+        <h2>聯絡方式</h2>
+        <p>如有疑問、建議或問題，請來信並附上裝置型號與 iOS 版本，勿附上個人健康資料。 <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></p>
+      </div>
+      <div data-lang="es">
+        <h1>Política de privacidad</h1>
+        <div class="doc-meta">Vigente desde el 16 de diciembre de 2026 · CuffSnap v1.0</div>
+        <p>1. <strong>Almacenamiento en el dispositivo</strong>: CuffSnap no requiere cuenta en la nube ni incluye SDK de publicidad, seguimiento o análisis de terceros. Por defecto, los perfiles, las mediciones, los recordatorios de medicación y las fotos de los medidores se guardan en este dispositivo con la protección de datos de iOS.</p>
+        <p>2. <strong>Uso compartido</strong>: La app no crea enlaces públicos. El envío de resúmenes, PDF, Excel o CSV se realiza únicamente cuando tú lo confirmas mediante la hoja para compartir de iOS.</p>
+        <p>3. <strong>Salud de Apple (HealthKit)</strong>: La sincronización con Salud de Apple es opcional y solo abarca la presión sistólica y diastólica, el pulso y la glucemia del perfil principal. Los perfiles familiares y los datos de ejemplo no se guardan en Salud de Apple. Los datos de salud no se usan para publicidad, marketing ni minería de datos.</p>
+        <p>4. <strong>Cámara y lectura en el dispositivo</strong>: La cámara lee las cifras de la pantalla de medidores externos certificados (incluidos <code>LO</code> y <code>HI</code>) y fotografía medicamentos para los recordatorios. El reconocimiento se realiza en el dispositivo. Las fotos guardadas permanecen en el dispositivo por defecto.</p>
+        <p>5. <strong>Exportación, copias y eliminación</strong>: Puedes exportar archivos PDF, Excel o CSV. Las copias de seguridad incluyen registros, cambios de medicación y fotos guardadas de todos los perfiles, y se cifran por defecto con tu contraseña (<code>.cuffsnapbackup</code>); si desactivas el cifrado, el archivo JSON estará en texto plano, así que guárdalo en privado. Borrar registros locales no borra datos de Salud de Apple ni copias exportadas o compartidas.</p>
+        <p>6. <strong>Suscripciones y condiciones</strong>: El App Store gestiona las compras y renovaciones de CuffSnap Pro. Las suscripciones se renuevan automáticamente a menos que las canceles al menos 24 horas antes de que termine el periodo en <strong>Ajustes &gt; Cuenta de Apple &gt; Suscripciones</strong>. Se aplica el EULA estándar de Apple: <code>https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</code>.</p>
+        <h2>Contacto</h2>
+        <p>Si tienes preguntas, sugerencias o problemas, envíanos un correo con el modelo del dispositivo y la versión de iOS. No adjuntes datos personales de salud. <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></p>
+      </div>
+      <div data-lang="ja">
+        <h1>プライバシーポリシー</h1>
+        <div class="doc-meta">発効日：2026 年 12 月 16 日 · CuffSnap v1.0</div>
+        <p>1. <strong>端末への保存</strong>：CuffSnap はクラウドアカウントを必要とせず、第三者の広告・追跡・分析 SDK を組み込んでいません。プロフィール、血圧・血糖値、服薬リマインダー、測定器の写真は初期設定で端末に保存され、iOS のデータ保護が適用されます。</p>
+        <p>2. <strong>共有</strong>：公開共有リンクは作成されません。テキスト要約、PDF、Excel、CSV の共有は、お客様ご自身が iOS の共有シートから操作した場合のみ行われます。</p>
+        <p>3. <strong>Apple ヘルスケア（HealthKit）</strong>：Apple ヘルスケアとの同期は任意です。本人のプロフィールの収縮期・拡張期血圧、脈拍、血糖値のみが対象で、家族の記録やサンプルは書き込まれません。健康データを広告、マーケティング、データマイニングに使用しません。</p>
+        <p>4. <strong>カメラと端末上での読み取り</strong>：カメラで市販の血圧計・血糖測定器の画面の数値（LO・HI 表示を含む）や服薬リマインダー用の薬の写真を読み取ります。読み取りは端末上で行われます。保存した写真は初期設定では端末に残ります。</p>
+        <p>5. <strong>書き出し・バックアップ・削除</strong>：PDF、Excel、CSV を書き出せます。バックアップには全プロフィールの記録、服薬の変更、保存した写真が含まれ、初期設定ではパスワードで暗号化されます（<code>.cuffsnapbackup</code>）。暗号化を手動でオフにした場合、書き出される JSON ファイルは平文になるため安全な場所に保管してください。端末内の記録を削除しても、Apple ヘルスケアのデータや書き出し・共有済みのコピーは消えません。</p>
+        <p>6. <strong>サブスクリプションと利用規約</strong>：CuffSnap Pro の購入と更新は App Store が処理します。自動更新を止めるには、現在の期間が終了する 24 時間以上前に「設定 &gt; Apple Account &gt; サブスクリプション」で解約してください。Apple の標準使用許諾契約（EULA）が適用されます：<code>https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</code>。</p>
+        <h2>お問い合わせ</h2>
+        <p>ご質問、ご意見、不具合は端末の機種と iOS バージョンを添えてメールでお問い合わせください。個人の健康データは添付しないでください。 <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></p>
+      </div>
+      <div data-lang="de">
+        <h1>Datenschutzerklärung</h1>
+        <div class="doc-meta">Gültig ab 16. Dezember 2026 · CuffSnap v1.0</div>
+        <p>1. <strong>Speicherung auf dem Gerät</strong>: CuffSnap benötigt kein Cloud-Konto und enthält keine Drittanbieter-SDKs für Werbung, Tracking oder Analysen. Profile, Blutdruck- und Blutzuckerwerte, Medikamentenerinnerungen und Messgerätefotos bleiben standardmäßig auf diesem Gerät und sind durch den iOS-Datenschutz geschützt.</p>
+        <p>2. <strong>Freigabe</strong>: Die App erstellt keine öffentlichen Freigabelinks. PDF-, Excel-, CSV- oder Textzusammenfassungen werden nur geteilt, wenn du dies aktiv über das iOS-Teilen-Menü bestätigst.</p>
+        <p>3. <strong>Apple Health (HealthKit)</strong>: Die Synchronisierung mit Apple Health ist optional und umfasst nur systolischen und diastolischen Blutdruck, Puls und Blutzucker des Hauptprofils. Familienprofile und Beispieldaten werden nicht in Apple Health gespeichert. Gesundheitsdaten werden nicht für Werbung, Marketing oder Data-Mining verwendet.</p>
+        <p>4. <strong>Kamera und Erkennung auf dem Gerät</strong>: Die Kamera liest Messgeräteanzeigen externer zertifizierter Geräte (einschließlich <code>LO</code> und <code>HI</code>) ab und fotografiert Medikamente für Erinnerungen. Die Erkennung erfolgt vollständig auf dem Gerät. Gespeicherte Belegfotos bleiben standardmäßig auf dem Gerät.</p>
+        <p>5. <strong>Export, Sicherung und Löschen</strong>: Du kannst PDF-, Excel- oder CSV-Dateien exportieren. Sicherungen enthalten alle Profile mit Messwerten, Medikamentenänderungen und gespeicherten Fotos und werden standardmäßig mit deinem Passwort verschlüsselt (<code>.cuffsnapbackup</code>). Schaltest du die Verschlüsselung aus, wird die JSON-Datei unverschlüsselt gespeichert; bewahre sie sicher auf. Beim Löschen lokaler Einträge bleiben Daten in Apple Health sowie exportierte oder geteilte Kopien bestehen.</p>
+        <p>6. <strong>Abos und Nutzungsbedingungen</strong>: Käufe und Verlängerungen für CuffSnap Pro laufen über den App Store. Abos verlängern sich automatisch, wenn du sie nicht mindestens 24 Stunden vor Ablauf unter <strong>Einstellungen &gt; Apple Account &gt; Abonnements</strong> kündigst. Es gilt die Standard-Endbenutzerlizenz von Apple (EULA): <code>https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</code>.</p>
+        <h2>Kontakt</h2>
+        <p>Bei Fragen, Vorschlägen oder Problemen senden Sie uns eine E-Mail mit Gerätemodell und iOS-Version. Bitte fügen Sie keine persönlichen Gesundheitsdaten bei. <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></p>
+      </div>
+      <div data-lang="fr">
+        <h1>Politique de confidentialité</h1>
+        <div class="doc-meta">En vigueur le 16 décembre 2026 · CuffSnap v1.0</div>
+        <p>1. <strong>Stockage sur l’appareil</strong> : CuffSnap ne requiert aucun compte dans le cloud et n’intègre aucun SDK tiers de publicité, de suivi ou d’analyse. Les profils, mesures, rappels de prise et photos des appareils restent sur cet appareil par défaut, avec la protection des données d’iOS.</p>
+        <p>2. <strong>Partage</strong> : L’application ne crée aucun lien de partage public. Les résumés, PDF, Excel ou CSV sont envoyés uniquement lorsque vous validez le partage via la feuille de partage iOS.</p>
+        <p>3. <strong>Santé d’Apple (HealthKit)</strong> : La synchronisation avec Santé d’Apple est facultative et se limite à la pression systolique et diastolique, au pouls et à la glycémie du profil principal. Les profils familiaux et données d’exemple ne sont pas écrits dans Santé. Les données de santé ne servent ni à la publicité, ni au marketing, ni à l’exploration de données.</p>
+        <p>4. <strong>Appareil photo et lecture sur l’appareil</strong> : L’appareil photo lit les valeurs affichées sur les écrans de tensiomètres ou lecteurs de glycémie externes certifiés (y compris <code>LO</code> et <code>HI</code>) et photographie vos médicaments pour les rappels. La reconnaissance se fait sur l’appareil. Les photos conservées restent par défaut sur l’appareil.</p>
+        <p>5. <strong>Exportation, sauvegarde et suppression</strong> : Vous pouvez exporter des fichiers PDF, Excel ou CSV. Les sauvegardes regroupent les relevés, modifications de traitement et photos enregistrées de tous les profils, et sont chiffrées par défaut avec votre mot de passe (<code>.cuffsnapbackup</code>). Si vous désactivez le chiffrement, le fichier JSON exporté est en clair : conservez-le en lieu sûr. La suppression des relevés locaux ne supprime ni les données de Santé d’Apple ni les copies exportées ou partagées.</p>
+        <p>6. <strong>Abonnements et conditions</strong> : L’App Store gère les achats et renouvellements de CuffSnap Pro. Les abonnements se renouvellent automatiquement, sauf résiliation au moins 24 heures avant la fin de la période en cours dans <strong>Réglages &gt; Compte Apple &gt; Abonnements</strong>. Le contrat de licence standard d’Apple (CLUF) s’applique : <code>https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</code>.</p>
+        <h2>Contact</h2>
+        <p>Pour toute question, suggestion ou difficulté, envoyez un e-mail avec le modèle de votre appareil et la version d’iOS. Ne joignez pas de données de santé personnelles. <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></p>
+      </div>
+      <div data-lang="ko">
+        <h1>개인정보 처리방침</h1>
+        <div class="doc-meta">시행일: 2026년 12월 16일 · CuffSnap v1.0</div>
+        <p>1. <strong>기기 내 저장</strong>: CuffSnap은 클라우드 계정이 필요 없으며 타사 광고, 추적 또는 분석 SDK를 포함하지 않습니다. 프로필, 혈압·혈당 수치, 복약 알림과 측정기 사진은 기본적으로 이 기기에 저장되며 iOS 데이터 보호가 적용됩니다.</p>
+        <p>2. <strong>공유</strong>: 앱은 공개 공유 링크를 만들지 않습니다. 텍스트 요약, PDF, Excel, CSV 공유는 사용자가 iOS 공유 시트를 통해 직접 선택할 때만 실행됩니다.</p>
+        <p>3. <strong>Apple 건강 (HealthKit)</strong>: Apple 건강 동기화는 선택 사항이며 기본 프로필의 수축기·이완기 혈압, 맥박, 혈당만 동기화합니다. 가족 프로필과 예시 수치는 Apple 건강에 기록하지 않습니다. 건강 데이터는 광고, 마케팅 또는 데이터 마이닝에 사용하지 않습니다.</p>
+        <p>4. <strong>카메라 및 기기 내 인식</strong>: 카메라로 공인된 외부 측정기 화면의 숫자(혈당 측정기의 <code>LO</code>·<code>HI</code> 표시 포함)를 읽고, 복약 알림용 약 사진을 촬영합니다. 인식은 전적으로 기기에서 이루어집니다. 저장한 사진은 기본적으로 이 기기에 보관됩니다.</p>
+        <p>5. <strong>내보내기, 백업 및 삭제</strong>: PDF, Excel 또는 CSV를 내보낼 수 있습니다. 백업에는 모든 프로필의 기록, 복약 변경 내역과 저장된 사진이 포함되며 기본적으로 설정한 비밀번호로 암호화됩니다(<code>.cuffsnapbackup</code>). 암호화를 직접 끄면 내보낸 JSON 파일이 평문으로 저장되므로 안전하게 보관해 주세요. 기기 내 기록을 삭제해도 Apple 건강 데이터나 이미 내보내거나 공유한 사본은 삭제되지 않습니다.</p>
+        <p>6. <strong>구독 및 이용 약관</strong>: CuffSnap Pro 구매 및 갱신은 App Store에서 처리합니다. 현재 구독 기간이 끝나기 24시간 전까지 <strong>설정 &gt; Apple 계정 &gt; 구독</strong>에서 취소하지 않으면 자동으로 갱신됩니다. Apple 표준 최종 사용자 사용권 계약(EULA)이 적용됩니다: <code>https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</code>.</p>
+        <h2>문의</h2>
+        <p>질문, 제안 또는 문제는 기기 모델과 iOS 버전을 포함해 이메일로 문의해 주세요. 개인 건강 데이터를 첨부하지 마세요. <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></p>
+      </div>
+      <div data-lang="pt-BR">
+        <h1>Política de Privacidade</h1>
+        <div class="doc-meta">Vigente desde 16 de dezembro de 2026 · CuffSnap v1.0</div>
+        <p>1. <strong>Armazenamento no dispositivo</strong>: O CuffSnap não exige conta na nuvem nem inclui SDKs de publicidade, rastreamento ou análise de terceiros. Por padrão, perfis, medições de pressão e glicemia, lembretes de medicação e fotos dos aparelhos ficam neste dispositivo, sob a proteção de dados do iOS.</p>
+        <p>2. <strong>Compartilhamento</strong>: O app não cria links públicos. Resumos, PDFs, arquivos Excel ou CSV só são enviados quando você confirma o envio pela folha de compartilhamento do iOS.</p>
+        <p>3. <strong>Saúde da Apple (HealthKit)</strong>: A sincronização com o app Saúde da Apple é opcional e inclui apenas pressão sistólica e diastólica, pulso e glicemia do perfil principal. Perfis de familiares e medições de exemplo não são gravados no app Saúde. Dados de saúde não são usados para publicidade, marketing ou mineração de dados.</p>
+        <p>4. <strong>Câmera e reconhecimento no dispositivo</strong>: A câmera lê os valores no visor de aparelhos externos certificados (inclusive os avisos <code>LO</code> e <code>HI</code> do glicosímetro) e fotografa medicamentos para lembretes. O reconhecimento ocorre no dispositivo. As fotos salvas ficam neste dispositivo por padrão.</p>
+        <p>5. <strong>Exportação, backup e exclusão</strong>: Você pode exportar arquivos em PDF, Excel ou CSV. Os backups incluem registros, alterações de medicação e fotos salvas de todos os perfis e são criptografados por padrão com a sua senha (<code>.cuffsnapbackup</code>); se você desativar a criptografia manualmente, o arquivo JSON exportado será em texto simples, portanto guarde-o em local seguro. Excluir registros locais não apaga dados do app Saúde nem cópias exportadas ou compartilhadas.</p>
+        <p>6. <strong>Assinaturas e termos de uso</strong>: A App Store processa compras e renovações do CuffSnap Pro. As assinaturas são renovadas automaticamente, a menos que você cancele pelo menos 24 horas antes do fim do período atual em <strong>Ajustes &gt; Conta Apple &gt; Assinaturas</strong>. Aplica-se o contrato de licença padrão da Apple (EULA): <code>https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</code>.</p>
+        <h2>Contato</h2>
+        <p>Para dúvidas, sugestões ou problemas, envie um e-mail com o modelo do aparelho e a versão do iOS. Não anexe dados pessoais de saúde. <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a></p>
+      </div>
     </article>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <span data-lang="zh">© 2026 血压随手拍 (CuffSnap). 个人健康读数记录工具，非医疗器械。</span>
-        <span data-lang="en">© 2026 CuffSnap. Personal meter-reading logbook. Not a medical device.</span>
+        <span data-lang="zh">© 2026 血压随手拍 (CuffSnap). 个人健康读数记录工具，非医疗器械。</span><span data-lang="zh-Hant">© 2026 血壓隨手拍 (CuffSnap)。個人健康數值記錄工具，非醫療器材。</span><span data-lang="en">© 2026 CuffSnap. Personal meter-reading logbook. Not a medical device.</span><span data-lang="es">© 2026 CuffSnap. Registro personal de mediciones. No es un dispositivo médico.</span><span data-lang="ja">© 2026 CuffSnap。個人用測定値記録ツール。医療機器ではありません。</span><span data-lang="de">© 2026 CuffSnap. Persönliches Messwerttagebuch. Kein Medizinprodukt.</span><span data-lang="fr">© 2026 CuffSnap. Carnet personnel de mesures. Ce n’est pas un dispositif médical.</span><span data-lang="ko">© 2026 CuffSnap. 개인 건강 측정값 기록 도구입니다. 의료기기가 아닙니다.</span><span data-lang="pt-BR">© 2026 CuffSnap. Diário pessoal de medições. Não é um dispositivo médico.</span>
         <!-- 中国大陆 ICP 备案号：完成工信部备案后取消注释并替换为实际备案号 -->
       </div>
       <div class="footer-links">
-        <a href="index.html"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
-        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="en">Terms</span></a>
-        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <a href="index.html"><span data-lang="zh">首页</span><span data-lang="zh-Hant">首頁</span><span data-lang="en">Home</span><span data-lang="es">Inicio</span><span data-lang="ja">ホーム</span><span data-lang="de">Startseite</span><span data-lang="fr">Accueil</span><span data-lang="ko">홈</span><span data-lang="pt-BR">Início</span></a>
+        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="zh-Hant">使用條款</span><span data-lang="en">Terms</span><span data-lang="es">Condiciones</span><span data-lang="ja">利用規約</span><span data-lang="de">Bedingungen</span><span data-lang="fr">Conditions</span><span data-lang="ko">이용 약관</span><span data-lang="pt-BR">Termos</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="zh-Hant">技術支援</span><span data-lang="en">Support</span><span data-lang="es">Soporte</span><span data-lang="ja">サポート</span><span data-lang="de">Support</span><span data-lang="fr">Assistance</span><span data-lang="ko">지원</span><span data-lang="pt-BR">Suporte</span></a>
       </div>
     </div>
   </footer>
