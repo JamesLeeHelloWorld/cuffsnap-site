@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-active-lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>使用条款与订阅协议 — 血压随手拍 (CuffSnap)</title>
+  <meta name="description" content="血压随手拍 (CuffSnap) 使用条款、StoreKit 2 自动续期订阅说明与非医疗器械免责声明。">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      function resolveLang() {
+        try {
+          var q = new URLSearchParams(window.location.search).get("lang");
+          if (q === "en" || q === "zh") return q;
+          var saved = window.localStorage.getItem("cuffsnap_lang");
+          if (saved === "en" || saved === "zh") return saved;
+        } catch (e) {}
+        return (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+      }
+      window.setSiteLang = function (lang, persist) {
+        if (lang !== "zh" && lang !== "en") lang = "zh";
+        document.documentElement.setAttribute("data-active-lang", lang);
+        document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hans" : "en");
+        if (persist !== false) {
+          try { window.localStorage.setItem("cuffsnap_lang", lang); } catch (e) {}
+        }
+        var btns = document.querySelectorAll(".lang-btn");
+        for (var i = 0; i < btns.length; i++) {
+          var active = btns[i].getAttribute("data-set-lang") === lang;
+          btns[i].classList.toggle("active", active);
+          btns[i].setAttribute("aria-pressed", active ? "true" : "false");
+        }
+      };
+      document.addEventListener("DOMContentLoaded", function () {
+        window.setSiteLang(resolveLang(), false);
+      });
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">BP</span>
+        <span data-lang="zh">血压随手拍</span>
+        <span data-lang="en">CuffSnap</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
+        <a href="terms.html" class="active"><span data-lang="zh">使用条款</span><span data-lang="en">Terms</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-set-lang="zh" onclick="setSiteLang('zh')">简体中文</button>
+          <button type="button" class="lang-btn" data-set-lang="en" onclick="setSiteLang('en')">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc-article">
+      <div data-lang="zh">
+        <h1>使用条款与自动续期订阅协议</h1>
+        <div class="doc-meta">生效日期：2026 年 12 月 16 日 · 适用应用：血压随手拍 (CuffSnap v1.0)</div>
+
+        <h2>1. 非医疗器械与医学免责声明（重要）</h2>
+        <p>「血压随手拍」仅用于记录与整理外部认证家用血压计与血糖仪的测量读数，<strong>不具备直接测量人体血压或血糖的功能</strong>，不提供在线问诊、疾病诊断、用药计算或医疗建议。应用内展示的血压与血糖参考区间均引自公开发布的学术指南文献，仅作客观对照之用，任何健康决策或用药调整请务必咨询执业医师。</p>
+
+        <h2>2. 免费额度与 Pro 会员权益</h2>
+        <ul>
+          <li><strong>免费版（永久无广告）：</strong>支持无限次手动录入与连测会话、1 个本地成员档案、最近 14 天趋势图、血压拍屏识别 20 次（终身累计）、血糖拍屏识别 20 次（终身累计）、医生 PDF 导出 1 次（全类型通用，终身累计）。</li>
+          <li><strong>血压随手拍 Pro：</strong>解锁无限次拍屏识别、无限次医生一页纸 PDF 与多工作表 Excel 导出、完整历史趋势图，以及更多成员档案（月度/季度最多 6 位，年度/终身买断最多 99 位），全部 4 档均支持 Apple 家人共享。</li>
+        </ul>
+
+        <h2>3. 自动续期订阅与终身买断规则</h2>
+        <ul>
+          <li><strong>方案与扣款：</strong>Pro 提供月度、季度、年度自动续期订阅（年度方案对符合首购资格账号提供 7 天免费试用，具体以 App Store 结算页为准）及一次性终身买断（非消耗型项目）。所有费用均由您的 Apple 账户结算。</li>
+          <li><strong>自动续费与取消：</strong>订阅会自动续期，除非您在当前周期结束前<strong>至少 24 小时</strong>前往设备<strong>「设置 &gt; Apple 账户 &gt; 订阅」</strong>中关闭自动续费。仅卸载应用不会取消订阅。</li>
+          <li><strong>恢复购买：</strong>更换设备或重装后，使用同一 Apple 账户点击应用内「恢复购买」即可重新激活有效权益。</li>
+        </ul>
+
+        <h2>4. 本地数据与备份责任</h2>
+        <p>因应用采用纯本机存储，请定期使用「设置 &gt; 备份与恢复」导出加密备份（<code>.cuffsnapbackup</code>）并妥善保管密码。若因设备损坏、丢失或卸载且未留存备份导致数据丢失，开发者无法从远端找回。</p>
+
+        <h2>5. 适用协议与联系</h2>
+        <p>本应用适用 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple 标准最终用户许可协议（Standard EULA）</a>。如有问题请联系：<a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a>。</p>
+      </div>
+
+      <div data-lang="en">
+        <h1>Terms of Use &amp; Subscription Agreement</h1>
+        <div class="doc-meta">Effective Date: December 16, 2026 · App: CuffSnap (v1.0)</div>
+
+        <h2>1. Medical Disclaimer</h2>
+        <p>CuffSnap is intended solely to record and organize readings from certified external home blood pressure monitors and glucose meters. <strong>It does not measure blood pressure or glucose directly</strong>, and provides no diagnosis, dosing advice, or medical treatment. Published guideline reference ranges are for informational comparison only; always consult a licensed clinician.</p>
+
+        <h2>2. Free Tier &amp; CuffSnap Pro</h2>
+        <ul>
+          <li><strong>Free Tier:</strong> Unlimited manual entry, 1 local profile, 14-day trends, 20 lifetime BP scans, 20 lifetime glucose scans, and 1 lifetime doctor PDF export.</li>
+          <li><strong>CuffSnap Pro:</strong> Unlimited OCR scans, unlimited PDF/Excel exports, full trend history, and up to 6 profiles (Monthly/Quarterly) or 99 profiles (Annual/Lifetime), all Family Shareable.</li>
+        </ul>
+
+        <h2>3. Subscriptions &amp; Lifetime Purchase</h2>
+        <ul>
+          <li>Monthly, Quarterly, Annual (7-day free trial for eligible new subscribers), and one-time Lifetime purchases are processed by the App Store.</li>
+          <li>Subscriptions renew automatically unless canceled at least <strong>24 hours before the end of the current period</strong> in <strong>Settings &gt; Apple Account &gt; Subscriptions</strong>.</li>
+        </ul>
+
+        <h2>4. Standard EULA &amp; Contact</h2>
+        <p>Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Standard EULA</a> applies. Contact: <a href="mailto:leoleo.hi@outlook.com">leoleo.hi@outlook.com</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span data-lang="zh">© 2026 血压随手拍 (CuffSnap). 个人健康读数记录工具，非医疗器械。</span>
+        <span data-lang="en">© 2026 CuffSnap. Personal meter-reading logbook. Not a medical device.</span>
+        <!-- 中国大陆 ICP 备案号：完成工信部备案后取消注释并替换为实际备案号 -->
+      </div>
+      <div class="footer-links">
+        <a href="index.html"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

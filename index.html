@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-active-lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>血压随手拍 (CuffSnap) — 拍屏记录血压血糖与医生一页纸 PDF</title>
+  <meta name="description" content="血压随手拍 (CuffSnap)：对准外部家用血压计与血糖仪屏幕离线抄录读数，支持连测会话、复诊 7 天计划与复诊参考汇总 PDF 导出。">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // 根据 URL 参数 ?lang=zh|en 或浏览器语言初始化显示语言
+    (function () {
+      function resolveLang() {
+        try {
+          var q = new URLSearchParams(window.location.search).get("lang");
+          if (q === "en" || q === "zh") return q;
+          var saved = window.localStorage.getItem("cuffsnap_lang");
+          if (saved === "en" || saved === "zh") return saved;
+        } catch (e) {}
+        return (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+      }
+      window.setSiteLang = function (lang, persist) {
+        if (lang !== "zh" && lang !== "en") lang = "zh";
+        document.documentElement.setAttribute("data-active-lang", lang);
+        document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hans" : "en");
+        if (persist !== false) {
+          try { window.localStorage.setItem("cuffsnap_lang", lang); } catch (e) {}
+        }
+        var btns = document.querySelectorAll(".lang-btn");
+        for (var i = 0; i < btns.length; i++) {
+          var active = btns[i].getAttribute("data-set-lang") === lang;
+          btns[i].classList.toggle("active", active);
+          btns[i].setAttribute("aria-pressed", active ? "true" : "false");
+        }
+      };
+      document.addEventListener("DOMContentLoaded", function () {
+        window.setSiteLang(resolveLang(), false);
+      });
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">BP</span>
+        <span data-lang="zh">血压随手拍</span>
+        <span data-lang="en">CuffSnap</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active"><span data-lang="zh">首页</span><span data-lang="en">Home</span></a>
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
+        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="en">Terms</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-set-lang="zh" onclick="setSiteLang('zh')">简体中文</button>
+          <button type="button" class="lang-btn" data-set-lang="en" onclick="setSiteLang('en')">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge" data-lang="zh">iOS 18+ 原生应用 · 纯本机存储 · 无广告零追踪</span>
+      <span class="hero-badge" data-lang="en">Native iOS 18+ · On-Device Storage · Zero Ads &amp; Zero Tracking</span>
+
+      <h1 data-lang="zh">血压随手拍：配合家用血压计与血糖仪的离线记录本</h1>
+      <h1 data-lang="en">CuffSnap: Offline Meter-Screen Logger &amp; 1-Page Doctor PDF</h1>
+
+      <p class="hero-subtitle" data-lang="zh">
+        打开相机对准外部电子血压计或血糖仪屏幕，在本机离线抄录可见数字并由您核对保存。内置 60 秒二次复测会话、复诊前 7 天记录计划、早晚趋势图与黑白打印友好的「医生一页纸 PDF」。
+      </p>
+      <p class="hero-subtitle" data-lang="en">
+        Point your camera at an external digital blood pressure monitor or glucose meter screen to transcribe visible digits locally on your device. Built with 60-second rest session workflows, 7-day pre-visit logs, AM/PM trends, and black-and-white print-ready 1-page doctor PDFs.
+      </p>
+
+      <div class="disclaimer-banner" data-lang="zh">
+        <strong>重要声明：</strong>「血压随手拍」仅用于记录与整理外部认证家用血压计与血糖仪的测量读数，<strong>不具备直接测量人体血压或血糖的功能</strong>，不提供在线问诊、疾病诊断、用药计算或医疗建议。任何健康决策或用药调整请咨询执业医师。
+      </div>
+      <div class="disclaimer-banner" data-lang="en">
+        <strong>Important Disclaimer:</strong> CuffSnap is designed solely to record and organize readings from certified external home blood pressure monitors and glucose meters. <strong>It does NOT measure blood pressure or blood glucose directly</strong>, and provides no diagnosis, dosing calculation, or medical advice. Always consult a qualified clinician.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-lang="zh">核心功能与数据边界</h2>
+      <h2 class="section-title" data-lang="en">Core Features &amp; Data Boundaries</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-lang="zh">1. 本机离线拍屏抄录</h3>
+          <h3 data-lang="en">1. On-Device Screen Transcription</h3>
+          <p data-lang="zh">识别血压计高压/低压/脉搏与血糖仪读数（含 LO/HI 标记），全程在设备本地完成，识别后须由您人工核对确认保存，亦可随时使用大字键盘手动录入。</p>
+          <p data-lang="en">Transcribes systolic, diastolic, pulse, and blood glucose readings (including LO/HI flags) locally on-device. Every reading requires user verification before saving, with full manual keypad support.</p>
+        </div>
+        <div class="card">
+          <h3 data-lang="zh">2. 60 秒连测会话与复诊 7 天计划</h3>
+          <h3 data-lang="en">2. Rest Sessions &amp; 7-Day Pre-Visit Plan</h3>
+          <p data-lang="zh">支持两次测量间隔 60 秒倒计时与差值较大时提示第 3 次补测；支持设置下次复诊日期，生成早晚 7 天打卡记录矩阵。</p>
+          <p data-lang="en">Includes a 60-second rest timer between readings, optional 3rd-reading prompts when variance is high, and a 7-day AM/PM pre-visit tracking matrix.</p>
+        </div>
+        <div class="card">
+          <h3 data-lang="zh">3. 医生一页纸 PDF 与 Excel/CSV 导出</h3>
+          <h3 data-lang="en">3. 1-Page Doctor PDF &amp; Excel/CSV</h3>
+          <p data-lang="zh">专为门诊快速阅览与 A4/Letter 黑白激光打印设计；支持多工作表 Excel（.xlsx）与 CSV 导出，以及密码加密本地备份（.cuffsnapbackup）。</p>
+          <p data-lang="en">Formatted for quick clinical review and A4/US Letter black-and-white printing, plus multi-sheet Excel (.xlsx), CSV, and password-encrypted backups (.cuffsnapbackup).</p>
+        </div>
+        <div class="card">
+          <h3 data-lang="zh">4. 纯本机存储与可选 Apple 健康</h3>
+          <h3 data-lang="en">4. Local-Only Storage &amp; Optional HealthKit</h3>
+          <p data-lang="zh">无需注册账号，v1.0 不上传云端数据库；仅本人主档案支持在您明确授权后与 Apple 健康（HealthKit）同步。</p>
+          <p data-lang="en">No account required and no cloud database in v1.0. Optional Apple Health (HealthKit) sync applies strictly to your primary profile with explicit permission.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-lang="zh">免费额度与 Pro 透明方案（中国大陆参考价）</h2>
+      <h2 class="section-title" data-lang="en">Free Tier &amp; Pro Plans</h2>
+      <div class="card">
+        <p data-lang="zh">
+          <strong>永久免费（无广告）：</strong>无限次手动录入与连测会话、1 个本地成员档案、最近 14 天趋势、血压拍屏识别 20 次（终身累计）、血糖拍屏识别 20 次（终身累计）、医生 PDF 导出 1 次（全类型通用，终身累计）。<br>
+          <strong>血压随手拍 Pro（支持 Apple 家人共享）：</strong>月度 ¥8/月、季度 ¥24/季（最多 6 位成员档案）；年度 ¥28/年（含首购 7 天免费试用资格以 App Store 为准）、终身买断 ¥49（最多 99 位成员档案），解锁无限拍屏识别、无限 PDF/Excel 导出与完整历史趋势。
+        </p>
+        <p data-lang="en">
+          <strong>Free Forever (Ad-Free):</strong> Unlimited manual entry and sessions, 1 local profile, 14-day trends, 20 lifetime BP OCR scans, 20 lifetime glucose OCR scans, and 1 lifetime doctor PDF export.<br>
+          <strong>CuffSnap Pro (Family Shareable):</strong> Monthly $3.99/mo, Quarterly $10.99/3 mo (up to 6 profiles); Annual $12.99/yr (with 7-day free trial for eligible accounts) and Lifetime $24.99 one-time (up to 99 profiles) for unlimited scans, exports, and full trends.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-lang="zh">权威医学指南文献出处（仅作客观参考区间对照）</h2>
+      <h2 class="section-title" data-lang="en">Published Guideline Citations (Objective Reference Ranges Only)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-lang="zh">机构 / 适用地区</span><span data-lang="en">Organization / Region</span></th>
+              <th><span data-lang="zh">指南文献名称</span><span data-lang="en">Guideline Title</span></th>
+              <th><span data-lang="zh">年份</span><span data-lang="en">Year</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>中国高血压防治指南修订委员会（中国大陆）</td><td><a href="https://cjournal.hep.com.cn/1673-7245/CN/1160171857581368285" target="_blank" rel="noopener noreferrer">中国高血压防治指南（2024年修订版）</a></td><td>2024</td></tr>
+            <tr><td>AHA / ACC（美国）</td><td><a href="https://www.ahajournals.org/doi/10.1161/HYP.0000000000000249" target="_blank" rel="noopener noreferrer">2025 AHA/ACC High Blood Pressure Guideline</a></td><td>2025</td></tr>
+            <tr><td>ESC（欧洲）</td><td><a href="https://doi.org/10.1093/eurheartj/ehae178" target="_blank" rel="noopener noreferrer">2024 ESC Guidelines for Elevated BP and Hypertension</a></td><td>2024</td></tr>
+            <tr><td>NICE（英国）</td><td><a href="https://www.nice.org.uk/guidance/ng136/chapter/recommendations" target="_blank" rel="noopener noreferrer">Hypertension in Adults (NICE NG136)</a></td><td>2026</td></tr>
+            <tr><td>JSH（日本）</td><td><a href="https://www.nature.com/articles/s41440-025-02462-y" target="_blank" rel="noopener noreferrer">JSH2025 Hypertension Management Guidelines</a></td><td>2025</td></tr>
+            <tr><td>TSOC / THS（中国台湾）</td><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9121756/" target="_blank" rel="noopener noreferrer">2022 TSOC/THS Hypertension Guidelines</a></td><td>2022</td></tr>
+            <tr><td>中华医学会糖尿病学分会 CDS（中国大陆）</td><td><a href="https://www.nhc.gov.cn/" target="_blank" rel="noopener noreferrer">中国糖尿病防治指南血糖自我监测参考</a></td><td>2024</td></tr>
+            <tr><td>ADA（美国 / 含孕期专章）</td><td><a href="https://diabetesjournals.org/care" target="_blank" rel="noopener noreferrer">Standards of Care in Diabetes — Glycemic Goals</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11635054/" target="_blank" rel="noopener noreferrer">Pregnancy Goals</a></td><td>2025</td></tr>
+            <tr><td>IDF（国际）</td><td><a href="https://idf.org/about-diabetes/diabetes-management/" target="_blank" rel="noopener noreferrer">IDF Global Diabetes Management Reference</a></td><td>2024</td></tr>
+            <tr><td>台湾糖尿病学会（中国台湾）</td><td><a href="https://www.endo-dm.org.tw/dia/direct/index.asp?t=1" target="_blank" rel="noopener noreferrer">2022 Type 2 Diabetes Clinical Practice Guidelines</a></td><td>2022</td></tr>
+            <tr><td>JDS（日本）</td><td><a href="https://www.jds.or.jp/modules/en/" target="_blank" rel="noopener noreferrer">JDS Clinical Practice Guideline — Home Glucose</a></td><td>2024</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span data-lang="zh">© 2026 血压随手拍 (CuffSnap). 个人健康读数记录工具，非医疗器械。</span>
+        <span data-lang="en">© 2026 CuffSnap. Personal meter-reading logbook. Not a medical device.</span>
+        <!-- 中国大陆 ICP 备案号：完成工信部备案后取消注释并替换为实际备案号，例如：<span data-lang="zh"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备XXXXXXXX号-2A</a></span> -->
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
+        <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="en">Terms</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
